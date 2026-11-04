@@ -1,0 +1,39 @@
+# Dépendances Node
+node_modules/
+
+# Build Vite
+dist/
+dist-ssr/
+
+# Cache
+.vite/
+.cache/
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+
+# Si frontend est un sous-projet React
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
