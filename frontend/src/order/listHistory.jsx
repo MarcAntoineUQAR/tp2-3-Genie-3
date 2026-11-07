@@ -1,0 +1,2 @@
+// Afficher une liste de toutes les commandes. On peut voir son numéro, date de livraison, et status (si livré, en attente ou annulé).
+// En cliquant sur un élément historique, ca ouvre la modal singleHistory.jsx
