@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import ProductCard from "./productCard";
-import type { CatalogueProps } from "../Types/products";
+import type { CatalogueProps } from "../types/products";
 
 type SortOption = "default" | "price-asc" | "price-desc";
 

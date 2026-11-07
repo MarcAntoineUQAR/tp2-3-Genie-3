@@ -1,4 +1,4 @@
-import type { Product } from "../Types/products";
+import type { Product } from "../types/products";
 
 export const productsMockData: Product[] = [
   {
