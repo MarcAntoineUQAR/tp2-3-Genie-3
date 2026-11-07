@@ -1,14 +1,16 @@
-import type { ProductCardProps } from "../Types/products";
+import type { ProductCardProps } from "../types/products";
+import ProductImage from "../productImage";
+import "../styles/products.css";
 
 function ProductCard({ product }: ProductCardProps) {
   const { name, description, price, imageUrl } = product;
 
   return (
-    <article>
-      <img src={imageUrl} alt={name} />
-      <h3>{name}</h3>
-      <p>{description}</p>
-      <p>{price.toFixed(2)} $</p>
+    <article className="product-card">
+      <ProductImage src={imageUrl} alt={name} />
+      <h3 className="product-card-name">{name}</h3>
+      <p className="product-card-description">{description}</p>
+      <p className="product-card-price">{price.toFixed(2)} $</p>
     </article>
   );
 }

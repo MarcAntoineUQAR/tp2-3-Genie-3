@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import EditAccount from "./account/editAccount";
 import Catalogue from "./products/Catalogue";
+import ProductDetails from "./products/productDetails";
 
 import {productsMockData} from "./mockData/products";
 
@@ -20,6 +21,8 @@ function Homepage() {
                 <Route path="/" element={<Home/>}/>
                 <Route path="/edit-account" element={<EditAccount/>}/>
                 <Route path="/products" element={<Catalogue products={productsMockData}/>}/>
+
+                <Route path="/product/1" element={<ProductDetails product={productsMockData[0]} onAddToCart={() => {}}/>}/>
             </Routes>
         </>
     );
