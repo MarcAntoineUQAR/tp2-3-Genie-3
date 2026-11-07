@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import ProductCard from "./productCard";
 import type { CatalogueProps } from "../types/products";
+import "../styles/products.css";
 
 type SortOption = "default" | "price-asc" | "price-desc";
 
@@ -29,18 +30,20 @@ function Catalogue({ products }: CatalogueProps) {
   }, [products, search, minPrice, maxPrice, sort]);
 
   return (
-    <div>
-      <div>
+    <div className="catalogue">
+      <div className="catalogue-filters">
         <input
+          className="catalogue-input catalogue-search"
           type="search"
           placeholder="Rechercher un produit"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <label>
+        <label className="catalogue-label">
           Prix min
           <input
+            className="catalogue-input catalogue-price"
             type="number"
             min="0"
             value={minPrice}
@@ -48,9 +51,10 @@ function Catalogue({ products }: CatalogueProps) {
           />
         </label>
 
-        <label>
+        <label className="catalogue-label">
           Prix max
           <input
+            className="catalogue-input catalogue-price"
             type="number"
             min="0"
             value={maxPrice}
@@ -58,9 +62,10 @@ function Catalogue({ products }: CatalogueProps) {
           />
         </label>
 
-        <label>
+        <label className="catalogue-label">
           Trier par
           <select
+            className="catalogue-input"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
           >
@@ -72,9 +77,9 @@ function Catalogue({ products }: CatalogueProps) {
       </div>
 
       {visibleProducts.length === 0 ? (
-        <p>Aucun produit trouvé.</p>
+        <p className="catalogue-empty">Aucun produit trouvé.</p>
       ) : (
-        <div>
+        <div className="products-grid">
           {visibleProducts.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -83,5 +88,4 @@ function Catalogue({ products }: CatalogueProps) {
     </div>
   );
 }
-
 export default Catalogue;

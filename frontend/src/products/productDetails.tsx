@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ProductDetailsProps } from "../types/products"
 import ProductImage from "../productImage";
+import "../styles/products.css";
 
 
 function ProductDetails({ product, onAddToCart }: ProductDetailsProps) {
@@ -13,30 +14,37 @@ function ProductDetails({ product, onAddToCart }: ProductDetailsProps) {
   };
 
   return (
-    <main>
+  <main className="product-details-page">
+    <section className="product-details">
       <ProductImage src={imageUrl} alt={name} />
-      <h1>{name}</h1>
-      <p>{description}</p>
-      <p>{price.toFixed(2)} $</p>
 
-      <label>
-        Quantité
-        <input
-          type="number"
-          min="1"
-          value={quantity}
-          onChange={(e) => handleQuantityChange(e.target.value)}
-        />
-      </label>
+      <div className="product-details-info">
+        <h1 className="product-details-name">{name}</h1>
+        <p className="product-details-description">{description}</p>
+        <p className="product-details-price">{price.toFixed(2)} $</p>
 
-      <button
-        type="button"
-        onClick={() => onAddToCart(product, quantity)}
-      >
-        Ajouter au panier
-      </button>
-    </main>
-  );
+        <label className="catalogue-label">
+          Quantité
+          <input
+            className="catalogue-input product-details-quantity"
+            type="number"
+            min="1"
+            value={quantity}
+            onChange={(e) => handleQuantityChange(e.target.value)}
+          />
+        </label>
+
+        <button
+          className="add-to-cart-button"
+          type="button"
+          onClick={() => onAddToCart(product, quantity)}
+        >
+          Ajouter au panier
+        </button>
+      </div>
+    </section>
+  </main>
+);
 }
 
 export default ProductDetails;
