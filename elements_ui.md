@@ -7,8 +7,8 @@
 
 ## 2. Consultation des produits
 
-- [ ] Catalogue des produits: Produits (nom, description, prix, image, disponibilité), recherche, filtres
-- [ ] Page de détail: informations détaillées (au choix??), bouton ajouter produit avec quantité
+- [x] Catalogue des produits: Produits (nom, description, prix, image, disponibilité), recherche, filtres
+- [x] Page de détail: informations détaillées (au choix??), bouton ajouter produit avec quantité
 
 ## 3. Gestion du panier
 
