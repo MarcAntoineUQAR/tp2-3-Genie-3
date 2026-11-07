@@ -13,3 +13,8 @@ export interface CatalogueProps {
 export interface ProductCardProps {
   product: Product;
 }
+
+export interface ProductDetailsProps {
+  product: Product;
+  onAddToCart: (product: Product, quantity: number) => void;
+}
