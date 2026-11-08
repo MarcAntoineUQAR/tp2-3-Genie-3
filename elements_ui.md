@@ -12,7 +12,7 @@
 
 ## 3. Gestion du panier
 
-- [ ] Panier: Produit (quantité, prix unitaire, sous-total, bouton modifier la quantité bouton retirer un produit), sous-total du panier, taxes applicables, montant total avant les frais de livraison, bouton "Passer la commande"
+- [x] Panier: Produit (quantité, prix unitaire, sous-total, bouton modifier la quantité bouton retirer un produit), sous-total du panier, taxes applicables, montant total avant les frais de livraison, bouton "Passer la commande"
 
 ## 4. Passage et paiement d'une commande
 

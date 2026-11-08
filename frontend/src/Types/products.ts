@@ -18,3 +18,15 @@ export interface ProductDetailsProps {
   product: Product;
   onAddToCart: (product: Product, quantity: number) => void;
 }
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}
+
+export interface ShoppingCartProps {
+  items: CartItem[];
+  onQuantityChange: (productId: string, quantity: number) => void;
+  onRemove: (productId: string) => void;
+  onCheckout: () => void;
+}
