@@ -1,6 +1,6 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import EditAccount from "./account/editAccount";
-import Catalogue from "./products/Catalogue";
+import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
 
 import {productsMockData} from "./mockData/products";

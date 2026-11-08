@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ProductDetailsProps } from "../types/products"
+import type { ProductDetailsProps } from "../Types/products";
 import ProductImage from "../productImage";
 import "../styles/products.css";
 
