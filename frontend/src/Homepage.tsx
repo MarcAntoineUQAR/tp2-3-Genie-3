@@ -20,7 +20,7 @@ function Homepage() {
         <>
             <nav>
                 <Link to="/">Home</Link>
-                <Link to="/edit-account"></Link>
+                <Link to="/edit-account">Modifier compte</Link>
                 <Link to="/products">Produits</Link>
                 <Link to="/cart">Panier</Link>
             </nav>
