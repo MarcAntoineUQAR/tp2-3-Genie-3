@@ -16,13 +16,13 @@
 
 ## 4. Passage et paiement d'une commande
 
-- [ ] Formulaire de commande (contient plusieur sections): 
-    - [ ] Adresse de livraison (choisir parmi les adresses enregistrées ou en saisir une nouvelle)
-    - [ ] Mode de livraison (standard : 8 $, 3 à 5 jours ouvrables ; express : 15 $, 1 à 2 jours ouvrables ; montant total mis à jour)
-    - [ ] Message de produits non disponibles (le client est informé et doit modifier son panier avant de poursuivre), 
-    - [ ] Récapitulatif de la commande (produits, quantités, prix, adresse de livraison, mode de livraison, taxes, frais de livraison, montant total à payer)
-    - [ ] Paiement par carte de débit ou de crédit (si refusé : le client est informé et peut réessayer ou utiliser une autre carte)
-    - [ ] Confirmation de commande (numéro de commande unique, montant payé, informations de livraison ; également transmise par courriel)
+- [x] Formulaire de commande (contient plusieur sections): 
+    - [x] Récapitulatif de la commande (produits, quantités, prix, adresse de livraison, mode de livraison, taxes, frais de livraison, montant total à payer)
+    - [x] Adresse de livraison (choisir parmi les adresses enregistrées ou en saisir une nouvelle)
+    - [x] Mode de livraison (standard : 8 $, 3 à 5 jours ouvrables ; express : 15 $, 1 à 2 jours ouvrables ; montant total mis à jour)
+    - [x] Message de produits non disponibles (le client est informé et doit modifier son panier avant de poursuivre), 
+    - [x] Paiement par carte de débit ou de crédit (si refusé : le client est informé et peut réessayer ou utiliser une autre carte)
+    - [x] Confirmation de commande (numéro de commande unique, montant payé, informations de livraison ; également transmise par courriel)
 
 ## 5. Suivi des commandes
 
