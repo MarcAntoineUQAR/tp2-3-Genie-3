@@ -3,9 +3,11 @@ import EditAccount from "./account/editAccount";
 import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
 import ShoppingCart from "./payment/shoppingCart";
+import ListHistory from "./order/listHistory";
 import CheckoutForm from "./checkout/checkoutForm";
 
 import {productsMockData} from "./mockData/products";
+import {ordersMockData} from "./mockData/orders";
 import { checkoutPropsMock } from './mockData/checkout';
 
 const cartTemporaire = [
@@ -22,9 +24,10 @@ function Homepage() {
         <>
             <nav>
                 <Link to="/">Home</Link>
-                <Link to="/edit-account"></Link>
+                <Link to="/edit-account">Modifier compte</Link>
                 <Link to="/products">Produits</Link>
                 <Link to="/cart">Panier</Link>
+                <Link to="/history">Historique</Link>
             </nav>
 
             <Routes>
@@ -39,6 +42,7 @@ function Homepage() {
                         onCheckout={() => {}}
                     />
                 }/>
+                <Route path="/history" element={<ListHistory orders={ordersMockData}/>}/>
 
                 <Route path="/product/1" element={<ProductDetails product={productsMockData[0]} onAddToCart={() => {}}/>}/>
                 <Route path="/checkout" element={<CheckoutForm {...checkoutPropsMock}/>} />

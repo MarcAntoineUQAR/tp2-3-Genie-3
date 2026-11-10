@@ -1,0 +1,145 @@
+.history {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.history-title {
+    margin: 0 0 25px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.history-item {
+    background-color: #424769;
+    color: #ffffff;
+
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 15px;
+
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    box-shadow:
+            0 8px 16px rgba(0, 0, 0, 0.25),
+            0 6px 20px rgba(0, 0, 0, 0.19);
+
+    transition: transform 0.2s;
+}
+
+.history-item:hover {
+    transform: translateY(-4px);
+}
+
+.history-item-number {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.history-item-date {
+    color: #d6d6d6;
+}
+
+.history-status {
+    padding: 6px 14px;
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.history-status-delivered {
+    background-color: #676f9d;
+}
+
+.history-status-pending {
+    background-color: #f6b17a;
+    color: #2d3250;
+}
+
+.history-status-cancelled {
+    background-color: #2d3250;
+    color: #d6d6d6;
+}
+
+.history-overlay {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(8, 26, 51, 0.8);
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.history-modal {
+    background-color: #424769;
+    color: #ffffff;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 30px;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    box-shadow:
+            0 8px 16px rgba(0, 0, 0, 0.25),
+            0 6px 20px rgba(0, 0, 0, 0.19);
+}
+
+.history-modal-title {
+    margin: 0;
+}
+
+.history-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-section + .history-section {
+    padding-top: 15px;
+    border-top: 1px solid #676f9d;
+}
+
+.history-row {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #d6d6d6;
+}
+
+.history-row span:last-child {
+    text-align: right;
+}
+
+.history-refund {
+    color: #f6b17a;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .history-item {
+        grid-template-columns: 1fr auto;
+    }
+}
