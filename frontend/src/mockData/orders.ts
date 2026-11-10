@@ -1,0 +1,42 @@
+import type { Order } from "../Types/orders";
+import { productsMockData } from "./products";
+
+export const ordersMockData: Order[] = [
+    {
+        id: "1",
+        deliveryDate: "2026-11-02",
+        status: "delivered",
+        items: [
+            { product: productsMockData[0], quantity: 1 },
+            { product: productsMockData[1], quantity: 2 },
+        ],
+        total: 226.42,
+        amountPaid: 226.42,
+        address: "1203 rue des singes, Lévis, Qc, Canada",
+        deliveryMode: "Standard (8 $, 3 à 5 jours ouvrables)",
+    },
+    {
+        id: "2",
+        deliveryDate: "2026-11-14",
+        status: "pending",
+        items: [{ product: productsMockData[2], quantity: 1 }],
+        total: 417.4,
+        amountPaid: 417.4,
+        address: "1203 rue des singes, Lévis, Qc, Canada",
+        deliveryMode: "Express (15 $, 1 à 2 jours ouvrables)",
+    },
+    {
+        id: "3",
+        deliveryDate: "2026-10-20",
+        status: "cancelled",
+        items: [
+            { product: productsMockData[3], quantity: 1 },
+            { product: productsMockData[4], quantity: 1 },
+        ],
+        total: 224.73,
+        amountPaid: 224.73,
+        address: "1203 rue des singes, Lévis, Qc, Canada",
+        deliveryMode: "Standard (8 $, 3 à 5 jours ouvrables)",
+        refundAmount: 224.73,
+    },
+];
