@@ -7,6 +7,7 @@ export const productsMockData: Product[] = [
     description: "Clavier sans fil avec rétroéclairage et interrupteurs silencieux",
     price: 89.99,
     imageUrl: "/images/clavier.jpg",
+    available: true,
   },
   {
     id: "2",
@@ -14,6 +15,7 @@ export const productsMockData: Product[] = [
     description: "Souris verticale rechargeable pour réduire la fatigue du poignet",
     price: 49.99,
     imageUrl: "/images/souris.jpg",
+    available: true,
   },
   {
     id: "3",
@@ -21,6 +23,7 @@ export const productsMockData: Product[] = [
     description: "Moniteur QHD avec dalle IPS et taux de rafraîchissement de 144 Hz",
     price: 349.99,
     imageUrl: "/images/ecran.jpg",
+    available: true,
   },
   {
     id: "4",
@@ -28,6 +31,7 @@ export const productsMockData: Product[] = [
     description: "Casque à réduction de bruit active avec 30 heures d'autonomie",
     price: 129.5,
     imageUrl: "/images/casque.jpg",
+    available: true,
   },
   {
     id: "5",
@@ -35,6 +39,7 @@ export const productsMockData: Product[] = [
     description: "Webcam 1080p avec microphone intégré et couvercle de confidentialité",
     price: 59.0,
     imageUrl: "/images/webcam.jpg",
+    available: true,
   },
   {
     id: "6",
@@ -42,6 +47,7 @@ export const productsMockData: Product[] = [
     description: "Support en aluminium réglable en hauteur et pliable",
     price: 34.99,
     imageUrl: "/images/support.jpg",
+    available: true,
   },
   {
     id: "7",
@@ -49,6 +55,7 @@ export const productsMockData: Product[] = [
     description: "Hub avec HDMI, ports USB-A, lecteur de cartes SD et recharge 100 W",
     price: 44.95,
     imageUrl: "/images/hub.jpg",
+    available: true,
   },
   {
     id: "8",
@@ -56,5 +63,6 @@ export const productsMockData: Product[] = [
     description: "Grand tapis antidérapant en tissu pour clavier et souris",
     price: 24.99,
     imageUrl: "/images/tapis.jpg",
+    available: true,
   },
 ];
