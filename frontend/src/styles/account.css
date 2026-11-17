@@ -1,3 +1,13 @@
+.hidden {
+    display: none;
+}
+
+div.form-cluster {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
 div.form {
     background-color: #424769;
 
@@ -85,4 +95,30 @@ label {
 
 .link {
     color: #ffffff;
+}
+.address-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.address-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.inline-button {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    background-color: transparent;
+    border: none;
+}
+
+.inline-button:hover {
+    color: #f6b17a;
 }
