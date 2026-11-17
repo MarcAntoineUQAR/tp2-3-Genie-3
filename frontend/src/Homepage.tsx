@@ -6,9 +6,15 @@ import ShoppingCart from "./payment/shoppingCart";
 import ListHistory from "./order/listHistory";
 import CheckoutForm from "./checkout/checkoutForm";
 
+import "./styles/homepage.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping, faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+
+
 import {productsMockData} from "./mockData/products";
 import {ordersMockData} from "./mockData/orders";
 import { checkoutPropsMock } from './mockData/checkout';
+import Login from "./account/login";
 
 const cartTemporaire = [
     { product: productsMockData[0], quantity: 1 },
@@ -17,18 +23,61 @@ const cartTemporaire = [
 ];
 
 function Home() {
-    return <h1>Accueil</h1>;
+    return (
+        <div className="background">
+            <div className="home-content">
+
+                <section className="hero">
+                    <h1>Bienvenue sur Lorem Ipsum</h1>
+
+                    <p>
+                        Découvrez notre catalogue de produits
+                        et gérez facilement vos commandes.
+                    </p>
+                </section>
+
+                <section className="home-stats">
+                    <div className="stat-card">
+                        <h2>150+</h2>
+                        <p>Produits</p>
+                    </div>
+
+                    <div className="stat-card">
+                        <h2>24/7</h2>
+                        <p>Support</p>
+                    </div>
+
+                    <div className="stat-card">
+                        <h2>100%</h2>
+                        <p>Sécurisé</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    );
 }
+
 function Homepage() {
     return (
         <>
-            <nav>
-                <Link to="/">Home</Link>
-                <Link to="/edit-account">Modifier compte</Link>
-                <Link to="/products">Produits</Link>
-                <Link to="/cart">Panier</Link>
-                <Link to="/history">Historique</Link>
-            </nav>
+            <div className="navbar">
+                <nav>
+                    <div className="first-section">
+                        <Link to="/"><h2>Lorem Ipsum</h2></Link>
+                    </div>
+                    <div className="second-section">
+                        <Link to="/products">Catalogue</Link>
+                        <Link to="/history">Historique</Link>
+                        <Link to="/edit-account">Modifier compte</Link>
+                    </div>
+                    <div className="third-section">
+                        <Link to="/cart"><FontAwesomeIcon icon={faCartShopping}/></Link>
+                        <Link to="/login"><FontAwesomeIcon icon={faRightFromBracket}/></Link>
+                    </div>
+                </nav>
+            </div>
+
 
             <Routes>
                 <Route path="/" element={<Home/>}/>
@@ -46,6 +95,7 @@ function Homepage() {
 
                 <Route path="/product/1" element={<ProductDetails product={productsMockData[0]} onAddToCart={() => {}}/>}/>
                 <Route path="/checkout" element={<CheckoutForm {...checkoutPropsMock}/>} />
+                <Route path="/login" element={<Login/>}/>
             </Routes>
         </>
     );
