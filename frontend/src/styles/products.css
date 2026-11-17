@@ -6,8 +6,10 @@
 .product-details-page {
     min-height: 100vh;
     box-sizing: border-box;
-    padding: 30px;
     color: #ffffff;
+    padding-top: calc(10vh + 30px);
+    padding-left: 30px;
+    padding-right: 30px;
 
     background:
             radial-gradient(
