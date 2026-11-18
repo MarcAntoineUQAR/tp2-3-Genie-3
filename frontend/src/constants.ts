@@ -5,5 +5,14 @@ export const STATUS = {
     pending: "En préparation",
     cancelled: "Annulée",
     confirmed: "Confirmée",
-    sent: "Expédiée"
+    sent: "Expédiée",
+    alert: "Attente du client"
 };
+
+export const ORDER_ITEM_STATUS = {
+    AVAILABLE: "Disponible",
+    UNAVAILABLE: "Indisponible",
+    PENDING: "En confirmation",
+}
+
+export type OrderItemStatus = keyof typeof ORDER_ITEM_STATUS;

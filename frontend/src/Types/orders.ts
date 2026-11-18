@@ -1,12 +1,12 @@
-import type { CartItem } from "../types/products";
-import type { STATUS } from "../constants";
+import type {CartItem, Product} from "../types/products";
+import type {OrderItemStatus, STATUS} from "../constants";
 
 export type OrderStatus = keyof typeof STATUS;
 
 export interface Order {
     id: string;
     status: OrderStatus;
-    items: CartItem[];
+    items: OrderItem[];
     total: number;
     amountPaid: number;
     address: string;
@@ -24,4 +24,10 @@ export interface ListHistoryProps {
 export interface SingleHistoryProps {
     order: Order;
     onClose: () => void;
+}
+
+export interface OrderItem {
+    product: Product;
+    quantity: number;
+    status: OrderItemStatus;
 }
