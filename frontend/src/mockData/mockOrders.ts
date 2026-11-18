@@ -1,5 +1,5 @@
 import type { Order } from "../Types/orders";
-import { productsMockData } from "./products";
+import { productsMockData } from "./mockProducts";
 
 export const ordersMockData: Order[] = [
     {
@@ -14,6 +14,8 @@ export const ordersMockData: Order[] = [
         amountPaid: 226.42,
         address: "1203 rue des singes, Lévis, Qc, Canada",
         deliveryMode: "Standard (8 $, 3 à 5 jours ouvrables)",
+        orderDate: "2026-11-01",
+        deliveryNumber: 3
     },
     {
         id: "2",
@@ -24,6 +26,7 @@ export const ordersMockData: Order[] = [
         amountPaid: 417.4,
         address: "1203 rue des singes, Lévis, Qc, Canada",
         deliveryMode: "Express (15 $, 1 à 2 jours ouvrables)",
+        orderDate: "2026-11-01"
     },
     {
         id: "3",
@@ -38,5 +41,6 @@ export const ordersMockData: Order[] = [
         address: "1203 rue des singes, Lévis, Qc, Canada",
         deliveryMode: "Standard (8 $, 3 à 5 jours ouvrables)",
         refundAmount: 224.73,
+        orderDate: "2026-11-01"
     },
 ];

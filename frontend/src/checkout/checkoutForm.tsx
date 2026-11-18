@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { DELIVERY_MODES } from "../types/checkout";
+import { DELIVERY_MODES } from "../Types/checkout";
 import type {
   CartItem,
   DeliveryInfo,
   OrderTotals,
   CheckoutFormProps,
-} from "../types/checkout";
-import DeliverySection from "./DeliverySection";
-import SummarySection from "./SummarySection";
-import PaymentSection from "./PaymentSection";
+} from "../Types/checkout";
+import DeliverySection from "./deliverySection";
+import SummarySection from "./summarySection";
+import PaymentSection from "./paymentSection";
 import ConfirmationSection from "./confirmationSection";
 import "../styles/checkout.css";
 

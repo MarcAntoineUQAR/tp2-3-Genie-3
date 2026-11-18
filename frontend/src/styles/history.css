@@ -72,6 +72,16 @@
     color: #d6d6d6;
 }
 
+.history-status-confirmed {
+    background-color: lightgreen;
+    color: #2d3250;
+}
+
+.history-status-sent {
+    background-color: lightskyblue;
+    color: #2d3250;
+}
+
 .history-overlay {
     position: fixed;
     inset: 0;
