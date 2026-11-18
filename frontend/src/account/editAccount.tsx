@@ -28,7 +28,7 @@ function EditAccount() {
                         <input id={"email"} className={'input'} type={'email'} placeholder={'admin123@gmail.com'}/>
                     </div>
                     <div className={"form-group"}>
-                        <label htmlFor={"pwd"}>Email</label>
+                        <label htmlFor={"pwd"}>Mot de passe</label>
                         <input id={"pwd"} className={'input'} type={'password'} placeholder={'Admin123*'}/>
                     </div>
                     <div className={"form-group"}>
