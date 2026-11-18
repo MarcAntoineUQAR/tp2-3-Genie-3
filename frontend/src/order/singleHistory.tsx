@@ -2,6 +2,7 @@ import type { SingleHistoryProps } from "../Types/orders";
 import { STATUS } from "../constants";
 import "../styles/products.css";
 import "../styles/history.css";
+import {useState} from "react";
 
 const money = (amount: number) => `${amount.toFixed(2)} $`;
 
@@ -21,6 +22,10 @@ function SingleHistory({ order, onClose }: SingleHistoryProps) {
                 </section>
 
                 <section className="history-section">
+                    <p className="history-row">
+                        <span>Date de la commande</span>
+                        <span>{order.orderDate}</span>
+                    </p>
                     <p className="history-row">
                         <span>Prix total</span>
                         <span>{money(order.total)}</span>
@@ -48,6 +53,18 @@ function SingleHistory({ order, onClose }: SingleHistoryProps) {
                         </p>
                     )}
                 </section>
+                {order.status == "sent" || order.status == "delivered" ?
+                    <section className="history-section">
+                        <p className="history-row">
+                            <span>Numéro de suivi de livraison</span>
+                            <span>{order.deliveryNumber}</span>
+                        </p>
+                        <p className="history-row">
+                            <span>Date de livraison</span>
+                            <span>{order.deliveryDate}</span>
+                        </p>
+                    </section> : null
+                }
 
                 <button className="add-to-cart-button" type="button" onClick={onClose}>
                     Fermer

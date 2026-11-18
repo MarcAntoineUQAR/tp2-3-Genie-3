@@ -1,4 +1,4 @@
-import {productsMockData} from "./products";
+import {productsMockData} from "./mockProducts";
 import type {CheckoutFormProps} from "../types/checkout";
 
 export const checkoutPropsMock: CheckoutFormProps = {

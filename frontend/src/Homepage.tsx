@@ -5,16 +5,18 @@ import ProductDetails from "./products/productDetails";
 import ShoppingCart from "./payment/shoppingCart";
 import ListHistory from "./order/listHistory";
 import CheckoutForm from "./checkout/checkoutForm";
+import ListOrder from "./order/listOrder";
 
 import "./styles/homepage.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping, faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 
-import {productsMockData} from "./mockData/products";
-import {ordersMockData} from "./mockData/orders";
-import { checkoutPropsMock } from './mockData/checkout';
+import {productsMockData} from "./mockData/mockProducts";
+import {ordersMockData} from "./mockData/mockOrders";
+import { checkoutPropsMock } from './mockData/mockCheckout';
 import Login from "./account/login";
+import {ordersMockData2} from "./mockData/orders-2";
 
 const cartTemporaire = [
     { product: productsMockData[0], quantity: 1 },
@@ -70,6 +72,7 @@ function Homepage() {
                         <Link to="/products">Catalogue</Link>
                         <Link to="/history">Historique</Link>
                         <Link to="/edit-account">Modifier compte</Link>
+                        <Link to="/order">Commandes</Link>
                     </div>
                     <div className="third-section">
                         <Link to="/cart"><FontAwesomeIcon icon={faCartShopping}/></Link>
@@ -92,6 +95,7 @@ function Homepage() {
                     />
                 }/>
                 <Route path="/history" element={<ListHistory orders={ordersMockData}/>}/>
+                <Route path="/order" element={<ListOrder orders={ordersMockData2}/>}/>
 
                 <Route path="/product/1" element={<ProductDetails product={productsMockData[0]} onAddToCart={() => {}}/>}/>
                 <Route path="/checkout" element={<CheckoutForm {...checkoutPropsMock}/>} />
