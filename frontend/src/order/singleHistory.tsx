@@ -1,4 +1,4 @@
-import type { SingleHistoryProps } from "../Types/orders";
+import type { SingleHistoryProps } from "../types/orders";
 import { STATUS } from "../constants";
 import "../styles/products.css";
 import "../styles/history.css";

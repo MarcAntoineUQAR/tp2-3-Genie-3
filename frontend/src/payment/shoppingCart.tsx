@@ -1,4 +1,4 @@
-import type { ShoppingCartProps } from "../Types/products";
+import type { ShoppingCartProps } from "../types/products";
 import ProductImage from "../productImage";
 import "../styles/products.css";
 import "../styles/cart.css";

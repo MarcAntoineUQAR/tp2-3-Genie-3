@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ListHistoryProps, Order } from "../Types/orders";
+import type { ListHistoryProps, Order } from "../types/orders";
 import { STATUS } from "../constants";
 import SingleOrder from "./singleOrder";
 import InvalidOrder from "./invalidOrder";

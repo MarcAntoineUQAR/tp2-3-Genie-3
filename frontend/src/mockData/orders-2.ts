@@ -1,4 +1,4 @@
-import type { Order } from "../Types/orders";
+import type { Order } from "../types/orders";
 import { productsMockData } from "./mockProducts";
 // CECI EST POUR COMMANDE
 export const ordersMockData2: Order[] = [
