@@ -1,0 +1,41 @@
+# Build
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+
+# Visual Studio / Rider
+.vs/
+.idea/
+
+# Logs
+*.log
+
+# ASP.NET Core
+appsettings.Development.json
+
+# Entity Framework
+*.db
+*.db-journal
+
+# Publish output
+publish/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage reports
+coverage/
+TestResults/
+
+# Generated files
+Generated/
