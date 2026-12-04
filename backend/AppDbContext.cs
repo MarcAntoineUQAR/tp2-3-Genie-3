@@ -1,6 +1,11 @@
-using Microsoft.EntityFrameworkCore;
+using Compte;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext : DbContext
 {
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
 
+    public DbSet<Compte> Compte { get; set; }
 }
