@@ -1,9 +1,11 @@
 services:
   db:
     image: mysql:8.0.46
+    ports:
+      - "3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MYSQL_DATABASE: appdb
+      MYSQL_DATABASE: loremIpsumProject
       MYSQL_USER: appuser
       MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
@@ -16,7 +18,7 @@ services:
   api:
     build: ./backend
     environment:
-      ConnectionStrings__Default: "Server=db;Port=3306;Database=appdb;User=appuser;Password=${DB_PASSWORD}"
+      ConnectionStrings__Default: "Server=db;Port=3306;Database=loremIpsumProject;User=appuser;Password=${DB_PASSWORD}"
     depends_on:
       db:
         condition: service_healthy
