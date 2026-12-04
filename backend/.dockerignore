@@ -1,0 +1,15 @@
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/*.user
+**/TestResults
+**/.env
+**/appsettings.Development.json
+**/appsettings.Local.json
+.git
+Dockerfile
+.dockerignore
+**/.idea
+**/*.iml
+**/*.DotSettings.user

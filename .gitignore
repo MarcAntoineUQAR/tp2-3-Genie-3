@@ -1,0 +1,33 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+
+# Frontend (React / Vite)
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.log
+
+# Backend (.NET)
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+.vs/
+*.user
+*.DotSettings.user
+
+# JetBrains (personal files only)
+**/.idea/workspace.xml
+**/.idea/tasks.xml
+**/.idea/shelf/
+**/.idea/dataSources.local.xml
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
