@@ -11,24 +11,26 @@ div.form-cluster {
 div.form {
     background-color: #424769;
 
-    width: 700px;
-    padding: 40px;
+    width: 525px;
+    padding: 30px;
 
-    border-radius: 25px;
+    border-radius: 19px;
 
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 22px;
 
     box-shadow:
             0 8px 16px rgba(0, 0, 0, 0.25),
             0 6px 20px rgba(0, 0, 0, 0.19);
+
+
 }
 
 .form-title {
     color: white;
     text-align: center;
-    font-size: 2.5rem;
+    font-size: 1.75rem;
     font-weight: bold;
 }
 
@@ -40,18 +42,18 @@ div.form {
 
 label {
     color: white;
-    font-size: 1.2rem;
+    font-size: 0.9rem;
 }
 
 .input {
-    padding: 15px;
+    padding: 11px;
     background-color: #676f9d;
 
     border: none;
     border-radius: 10px;
 
     color: white;
-    font-size: 1rem;
+    font-size: 0.75rem;
 }
 
 .input::placeholder {
@@ -65,7 +67,7 @@ label {
 .submit-button {
     margin-top: 10px;
 
-    padding: 15px;
+    padding: 11px;
 
     border: none;
     border-radius: 10px;
@@ -73,7 +75,7 @@ label {
     background-color: #f6b17a;
     color: #2d3250;
 
-    font-size: 1rem;
+    font-size: 0.75rem;
     font-weight: bold;
 
     cursor: pointer;
@@ -113,7 +115,7 @@ label {
 .inline-button {
     color: white;
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     transition: color 0.2s ease, transform 0.2s ease;
     background-color: transparent;
     border: none;
