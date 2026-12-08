@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace backend.Controllers;
 
@@ -42,7 +43,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         {
             return Problem(
                 statusCode: StatusCodes.Status401Unauthorized,
-                title: "Invalid email or password.");
+                title: "Email ou mot de passe incorrect");
         }
     }
 
@@ -51,6 +52,16 @@ public class AuthController(IAuthService auth) : ControllerBase
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return NoContent();
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+    {
+        return Ok(new
+        {
+            Id = User.FindFirstValue(ClaimTypes.NameIdentifier)
+        });
     }
 
     private Task SignInAsync(Compte account)

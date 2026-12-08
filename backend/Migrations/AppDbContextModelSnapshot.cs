@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204225804_AddProductInCart";
+    public override string LastMigrationId => "20261208171803_HashPasswords";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -180,7 +180,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 1,
                         Courriel = "maleblond@hotmail.fr",
-                        MotDePasse = "marc123*",
+                        MotDePasse = "E53B83356FA3689EF7AC96487C7B06B23ADE376001A9DC6C9D5A6EF45AC919A2",
                         Nom = "MarcAntoine",
                         Telephone = "4188828636"
                     },
@@ -188,7 +188,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 2,
                         Courriel = "simondrolet@hotmail.com",
-                        MotDePasse = "simon123*",
+                        MotDePasse = "5B5A9EB960BC42F4F045F98092E915B1A5BABDD12E5B7A5987A507E23F54FC74",
                         Nom = "Simon",
                         Telephone = "41098828636"
                     },
@@ -196,7 +196,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 3,
                         Courriel = "juvadeboncoeur@hotmail.com",
-                        MotDePasse = "julien123*",
+                        MotDePasse = "731D10447FBA910CB642D033E5410BDBC190E5EFE6DCDA3011A433BAC312E9B3",
                         Nom = "Julien",
                         Telephone = "4188828626"
                     });
@@ -426,13 +426,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 1,
                         Nom = "TPS",
-                        Taux = 0.5
+                        Taux = 0.050000000000000003
                     },
                     new
                     {
                         Id = 2,
                         Nom = "TVQ",
-                        Taux = 0.97499999999999998
+                        Taux = 0.099750000000000005
                     });
             });
 
