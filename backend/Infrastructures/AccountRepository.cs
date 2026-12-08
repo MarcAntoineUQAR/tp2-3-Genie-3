@@ -17,4 +17,9 @@ public class AccountRepository(AppDbContext db) : IAccountRepository
         db.Comptes.Add(account);
         await db.SaveChangesAsync(ct);
     }
+
+    public async Task<Compte> GetByIdAsync(int id, CancellationToken ct = default)
+    {
+        return await db.Comptes.FirstOrDefaultAsync(a => a.Id == id, ct);
+    }
 }
