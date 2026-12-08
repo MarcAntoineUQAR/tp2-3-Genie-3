@@ -26,7 +26,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         {
             return Problem(
                 statusCode: StatusCodes.Status409Conflict,
-                title: "An account with this email already exists.");
+                title: "Un compte existe déjà avec ce courriel");
         }
     }
 
