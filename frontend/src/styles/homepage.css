@@ -164,6 +164,7 @@ body {
     text-decoration: none;
     font-size: 1.5rem;
     transition: color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
 }
 
 .navbar nav a:hover, .navbar nav h2:hover {

@@ -1,5 +1,7 @@
 using backend.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace backend;
 
@@ -9,10 +11,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Adresse> Adresses { get; set; }
     public DbSet<MethodePaiement> MethodePaiements { get; set; }
     public DbSet<Panier> Paniers { get; set; }
-    public DbSet<Taxe> Taxes { get; }
+    public DbSet<Taxe> Taxes { get; set; }
     public DbSet<Categorie> Categories { get; set; }
     public DbSet<Produit> Produits { get; set; }
     public DbSet<ProduitDansPanier> ProduitDansPaniers { get; set; }
+
+    private static string HashSha256(string value)
+    {
+        using var sha256 = SHA256.Create();
+        var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(value));
+        return Convert.ToHexString(bytes);
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -22,7 +31,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             {
                 Id = 1,
                 Nom = "MarcAntoine",
-                MotDePasse = "marc123*",
+                MotDePasse = HashSha256("marc123*"),
                 Courriel = "maleblond@hotmail.fr",
                 Telephone = "4188828636"
             },
@@ -30,7 +39,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             {
                 Id = 2,
                 Nom = "Simon",
-                MotDePasse = "simon123*",
+                MotDePasse = HashSha256("simon123*"),
                 Courriel = "simondrolet@hotmail.com",
                 Telephone = "41098828636"
             },
@@ -38,7 +47,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             {
                 Id = 3,
                 Nom = "Julien",
-                MotDePasse = "julien123*",
+                MotDePasse = HashSha256("julien123*"),
                 Courriel = "juvadeboncoeur@hotmail.com",
                 Telephone = "4188828626"
             });
@@ -161,13 +170,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             {
                 Id = 1,
                 Nom = "TPS",
-                Taux = 0.5
+                Taux = 0.05
             },
             new Taxe
             {
                 Id = 2,
                 Nom = "TVQ",
-                Taux = 0.975
+                Taux = 0.09975
             }
         );
         

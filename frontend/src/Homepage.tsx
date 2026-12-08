@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import {Routes, Route, Link} from 'react-router-dom';
 import EditAccount from "./account/editAccount";
 import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
@@ -8,24 +8,27 @@ import CheckoutForm from "./checkout/checkoutForm";
 import ListOrder from "./order/listOrder";
 
 import "./styles/homepage.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCartShopping, faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faCartShopping, faRightFromBracket} from "@fortawesome/free-solid-svg-icons";
 
 
 import {productsMockData} from "./mockData/mockProducts";
 import {ordersMockData} from "./mockData/mockOrders";
-import { checkoutPropsMock } from './mockData/mockCheckout';
+import {checkoutPropsMock} from './mockData/mockCheckout';
 import Login from "./account/login";
 import {ordersMockData2} from "./mockData/orders-2";
+import ProtectedRoute from "./ProtectedRoute";
+import { useNavigate } from "react-router-dom";
 
 const cartTemporaire = [
-    { product: productsMockData[0], quantity: 1 },
-    { product: productsMockData[1], quantity: 2 },
-    { product: productsMockData[2], quantity: 1 },
+    {product: productsMockData[0], quantity: 1},
+    {product: productsMockData[1], quantity: 2},
+    {product: productsMockData[2], quantity: 1},
 ];
 
 function Home() {
     return (
+
         <div className="background">
             <div className="home-content">
 
@@ -61,6 +64,19 @@ function Home() {
 }
 
 function Homepage() {
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await fetch("/api/auth/logout", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+        });
+
+        navigate("/login");
+    }
     return (
         <>
             <div className="navbar">
@@ -76,29 +92,33 @@ function Homepage() {
                     </div>
                     <div className="third-section">
                         <Link to="/cart"><FontAwesomeIcon icon={faCartShopping}/></Link>
-                        <Link to="/login"><FontAwesomeIcon icon={faRightFromBracket}/></Link>
+                        <a onClick={handleLogout}><FontAwesomeIcon icon={faRightFromBracket}/></a>
                     </div>
                 </nav>
             </div>
 
 
             <Routes>
-                <Route path="/" element={<Home/>}/>
-                <Route path="/edit-account" element={<EditAccount/>}/>
-                <Route path="/products" element={<Catalogue products={productsMockData}/>}/>
-                <Route path="/cart" element={
-                        <ShoppingCart
+                <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
+                <Route path="/edit-account" element={<ProtectedRoute><EditAccount/></ProtectedRoute>}/>
+                <Route path="/products" element={<ProtectedRoute><Catalogue products={productsMockData}/></ProtectedRoute>}/>
+                <Route path="/cart" element={<ProtectedRoute>
+                    <ShoppingCart
                         items={cartTemporaire}
-                        onQuantityChange={() => {}}
-                        onRemove={() => {}}
-                        onCheckout={() => {}}
+                        onQuantityChange={() => {
+                        }}
+                        onRemove={() => {
+                        }}
+                        onCheckout={() => {
+                        }}
                     />
-                }/>
-                <Route path="/history" element={<ListHistory orders={ordersMockData}/>}/>
-                <Route path="/order" element={<ListOrder orders={ordersMockData2}/>}/>
+                </ProtectedRoute>}/>
+                <Route path="/history" element={<ProtectedRoute><ListHistory orders={ordersMockData}/></ProtectedRoute>}/>
+                <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
 
-                <Route path="/product/1" element={<ProductDetails product={productsMockData[0]} onAddToCart={() => {}}/>}/>
-                <Route path="/checkout" element={<CheckoutForm {...checkoutPropsMock}/>} />
+                <Route path="/product/1" element={<ProtectedRoute><ProductDetails product={productsMockData[0]} onAddToCart={() => {
+                }}/></ProtectedRoute>}/>
+                <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
             </Routes>
         </>
