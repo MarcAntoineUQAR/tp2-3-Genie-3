@@ -109,3 +109,11 @@ body {
     border-radius: 10px;
     color: white;
 }
+
+.success-message {
+    padding: 10px;
+    text-align: center;
+    background-color: lightgreen;
+    border-radius: 10px;
+    color: black;
+}

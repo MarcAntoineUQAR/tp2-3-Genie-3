@@ -1,8 +1,9 @@
-import {Routes, Route, Link} from 'react-router-dom';
+import {Routes, Route, Link, useParams} from 'react-router-dom';
 import EditAccount from "./account/editAccount";
 import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
 import ShoppingCart from "./payment/shoppingCart";
+import { addToCart } from "./payment/cartService";
 import ListHistory from "./order/listHistory";
 import CheckoutForm from "./checkout/checkoutForm";
 import ListOrder from "./order/listOrder";
@@ -19,12 +20,9 @@ import Login from "./account/login";
 import {ordersMockData2} from "./mockData/orders-2";
 import ProtectedRoute from "./ProtectedRoute";
 import { useNavigate } from "react-router-dom";
+import type { Product } from "./types/products";
 
-const cartTemporaire = [
-    {product: productsMockData[0], quantity: 1},
-    {product: productsMockData[1], quantity: 2},
-    {product: productsMockData[2], quantity: 1},
-];
+const handleAddToCart = (product: Product, quantity: number) => addToCart(product.id, quantity);
 
 function Home() {
     return (
@@ -61,6 +59,21 @@ function Home() {
             </div>
         </div>
     );
+}
+
+function ProductDetailsRoute() {
+    const { id } = useParams();
+    const product = productsMockData.find((p) => p.id === id);
+
+    if (!product) {
+        return (
+            <main className="product-details-page">
+                <p className="catalogue-empty">Produit introuvable.</p>
+            </main>
+        );
+    }
+
+    return <ProductDetails product={product} onAddToCart={handleAddToCart}/>;
 }
 
 function Homepage() {
@@ -101,23 +114,12 @@ function Homepage() {
             <Routes>
                 <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
                 <Route path="/edit-account" element={<ProtectedRoute><EditAccount/></ProtectedRoute>}/>
-                <Route path="/products" element={<ProtectedRoute><Catalogue products={productsMockData}/></ProtectedRoute>}/>
-                <Route path="/cart" element={<ProtectedRoute>
-                    <ShoppingCart
-                        items={cartTemporaire}
-                        onQuantityChange={() => {
-                        }}
-                        onRemove={() => {
-                        }}
-                        onCheckout={() => {
-                        }}
-                    />
-                </ProtectedRoute>}/>
+                <Route path="/products" element={<ProtectedRoute><Catalogue products={productsMockData} onAddToCart={handleAddToCart}/></ProtectedRoute>}/>
+                <Route path="/cart" element={<ProtectedRoute><ShoppingCart/></ProtectedRoute>}/>
                 <Route path="/history" element={<ProtectedRoute><ListHistory orders={ordersMockData}/></ProtectedRoute>}/>
                 <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
 
-                <Route path="/product/1" element={<ProtectedRoute><ProductDetails product={productsMockData[0]} onAddToCart={() => {
-                }}/></ProtectedRoute>}/>
+                <Route path="/product/:id" element={<ProtectedRoute><ProductDetailsRoute/></ProtectedRoute>}/>
                 <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
             </Routes>

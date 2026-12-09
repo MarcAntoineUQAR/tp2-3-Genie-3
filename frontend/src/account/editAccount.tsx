@@ -1,9 +1,16 @@
 import "../styles/account.css";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPenToSquare, faFloppyDisk, faTrash, faX, faPlus} from "@fortawesome/free-solid-svg-icons";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 function EditAccount() {
+    type Account = {
+        id: number;
+        name: string;
+        email: string;
+        telephone: string;
+    };
+
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [adresses, setAdresses] = useState<string[]>([
         "102 rue des singes, Lévis, Qc, Canada",
@@ -14,31 +21,91 @@ function EditAccount() {
     const [addAddress, changeDisplayAddAddress] = useState(false);
     const [newAddress, setNewAddress] = useState("");
 
+    const [account, setAccount] = useState<Account | null>(null);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    useEffect(() => {
+        const loadAccount = async () => {
+            const response = await fetch("/api/account/", {
+                method: "GET",
+                credentials: "include",
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                setAccount(data);
+                console.log(data);
+            }
+        };
+
+        loadAccount();
+    }, []);
+
+    const handleEditAccount = async (e: { preventDefault: () => void }) => {
+        e.preventDefault();
+        setError("");
+        setSuccess("");
+        try {
+            const response = await fetch("/api/account", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    name: account?.name,
+                    email: account?.email,
+                    phone: account?.telephone
+                }),
+            });
+            if (!response.ok) {
+                const error = await response.json();
+                setError(error.title);
+                setSuccess("");
+                return;
+            }
+
+            setSuccess("Compte mis à jour!");
+            setError("");
+        }
+        catch {
+            setError("Impossible de se connecter au serveur");
+            setSuccess("");
+        }
+    }
+
     return (
         <div className="background">
             <div className={"form-cluster"}>
-                <div className={'form'}>
+                <form onSubmit={handleEditAccount} className={'form'}>
                     <h1 className={'form-title'}>Modification d'un compte</h1>
                     <div className={"form-group"}>
                         <label htmlFor={"name"}>Nom</label>
-                        <input id={"name"} className={'input'} placeholder={'admin'}/>
+                        <input value={account?.name ?? ""} onChange={(e) => setAccount({...account!, name: e.target.value})} id={"name"} className={'input'} placeholder={'admin'}/>
                     </div>
                     <div className={"form-group"}>
                         <label htmlFor={"email"}>Email</label>
-                        <input id={"email"} className={'input'} type={'email'} placeholder={'admin123@gmail.com'}/>
-                    </div>
-                    <div className={"form-group"}>
-                        <label htmlFor={"pwd"}>Mot de passe</label>
-                        <input id={"pwd"} className={'input'} type={'password'} placeholder={'Admin123*'}/>
+                        <input value={account?.email ?? ""} onChange={(e) => setAccount({...account!, email: e.target.value})} id={"email"} className={'input'} type={'email'} placeholder={'admin123@gmail.com'}/>
                     </div>
                     <div className={"form-group"}>
                         <label htmlFor={"tel"}>Téléphone</label>
-                        <input id={"tel"} className={'input'} type="number" placeholder={'418-900-8371'}/>
+                        <input value={account?.telephone ?? ""} onChange={(e) => setAccount({...account!, telephone: e.target.value})} id={"tel"} className={'input'} type="tel" placeholder={'418-900-8371'}/>
                     </div>
                     <div className={'lower-form'}>
                         <button className={"submit-button"}>Modifier</button>
                     </div>
-                </div>
+                    {error && (
+                        <p className={"error-message"}>
+                            {error}
+                        </p>
+                    )}
+                    {success && (
+                        <p className={"success-message"}>
+                            {success}
+                        </p>
+                    )}
+                </form>
                 <div className="address-zone">
                     <div className={"form"}>
                         <h1 className={"form-title"}>Adresses de livraison</h1>

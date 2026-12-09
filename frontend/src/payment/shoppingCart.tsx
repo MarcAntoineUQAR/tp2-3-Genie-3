@@ -1,18 +1,51 @@
-import type { ShoppingCartProps } from "../types/products";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ProductImage from "../productImage";
+import * as cartService from "./cartService";
+import type { Cart } from "./cartService";
 import "../styles/products.css";
 import "../styles/cart.css";
-import { TAX_RATE } from "../constants";
 
 const money = (amount: number) => `${amount.toFixed(2)} $`;
 
-function ShoppingCart({ items, onQuantityChange, onRemove, onCheckout }: ShoppingCartProps) {
-    const subtotal = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0);
-    const taxes = subtotal * TAX_RATE;
+const emptyCart: Cart = { items: [], subtotal: 0, taxes: 0, total: 0 };
+
+function useCart() {
+    const [cart, setCart] = useState<Cart>(emptyCart);
+    const [error, setError] = useState("");
+
+    const run = async (action: () => Promise<Cart>) => {
+        try {
+            setCart(await action());
+            setError("");
+        } catch {
+            setError("Impossible de mettre à jour le panier.");
+        }
+    };
+
+    useEffect(() => {
+        cartService.getCart()
+            .then(setCart)
+            .catch(() => setError("Impossible de charger le panier."));
+    }, []);
+
+    return {
+        cart,
+        error,
+        changeQuantity: (productId: string, quantity: number) =>
+            run(() => cartService.updateQuantity(productId, quantity)),
+        removeProduct: (productId: string) =>
+            run(() => cartService.removeFromCart(productId)),
+    };
+}
+
+function ShoppingCart() {
+    const navigate = useNavigate();
+    const { cart, error, changeQuantity, removeProduct } = useCart();
 
     const quantityChange = (productId: string, value: string) => {
         const parsed = Math.floor(Number(value));
-        onQuantityChange(productId, Number.isNaN(parsed) || parsed < 1 ? 1 : parsed);
+        changeQuantity(productId, Number.isNaN(parsed) || parsed < 1 ? 1 : parsed);
     };
 
     return (
@@ -20,11 +53,13 @@ function ShoppingCart({ items, onQuantityChange, onRemove, onCheckout }: Shoppin
             <div className="cart">
                 <h1 className="cart-title">Panier</h1>
 
+                {error && <p className="catalogue-empty">{error}</p>}
+
                 <section className="cart-items">
-                    {items.length === 0 ? (
+                    {cart.items.length === 0 ? (
                         <p className="catalogue-empty">Votre panier est vide.</p>
                     ) : (
-                        items.map(({ product, quantity }) => (
+                        cart.items.map(({ product, quantity }) => (
                             <article key={product.id} className="cart-item">
                                 <ProductImage src={product.imageUrl} alt={product.name} />
 
@@ -46,7 +81,7 @@ function ShoppingCart({ items, onQuantityChange, onRemove, onCheckout }: Shoppin
                                 <button
                                     className="cart-remove-button"
                                     type="button"
-                                    onClick={() => onRemove(product.id)}
+                                    onClick={() => removeProduct(product.id)}
                                 >
                                     Retirer
                                 </button>
@@ -59,21 +94,21 @@ function ShoppingCart({ items, onQuantityChange, onRemove, onCheckout }: Shoppin
                     <h2 className="cart-summary-title">Résumé</h2>
                     <p className="cart-summary-row">
                         <span>Sous-total</span>
-                        <span>{money(subtotal)}</span>
+                        <span>{money(cart.subtotal)}</span>
                     </p>
                     <p className="cart-summary-row">
                         <span>Taxes (TPS + TVQ)</span>
-                        <span>{money(taxes)}</span>
+                        <span>{money(cart.taxes)}</span>
                     </p>
                     <p className="cart-summary-row cart-summary-total">
                         <span>Total avant livraison</span>
-                        <span>{money(subtotal + taxes)}</span>
+                        <span>{money(cart.total)}</span>
                     </p>
                     <button
                         className="add-to-cart-button"
                         type="button"
-                        disabled={items.length === 0}
-                        onClick={onCheckout}
+                        disabled={cart.items.length === 0}
+                        onClick={() => navigate("/checkout")}
                     >
                         Passer la commande
                     </button>
