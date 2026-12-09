@@ -203,8 +203,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             {
                 Id = 1,
                 Nom = "Clavier mécanique",
-                Description = "Clavier RGB",
-                Prix = 99.99m,
+                Description = "Clavier sans fil avec rétroéclairage et interrupteurs silencieux",
+                Prix = 89.99m,
+                Image = "/images/clavier.jpg",
                 Quantite = 10,
                 IsAvailable = true,
                 CategorieId = 1
@@ -212,12 +213,79 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             new Produit
             {
                 Id = 2,
-                Nom = "T-Shirt",
-                Description = "T-Shirt de couleur rouge",
-                Prix = 29.99m,
-                Quantite = 20,
+                Nom = "Souris ergonomique",
+                Description = "Souris verticale rechargeable pour réduire la fatigue du poignet",
+                Prix = 49.99m,
+                Image = "/images/souris.jpg",
+                Quantite = 10,
                 IsAvailable = true,
-                CategorieId = 2
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 3,
+                Nom = "Écran 27 pouces",
+                Description = "Moniteur QHD avec dalle IPS et taux de rafraîchissement de 144 Hz",
+                Prix = 349.99m,
+                Image = "/images/ecran.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 4,
+                Nom = "Casque audio Bluetooth",
+                Description = "Casque à réduction de bruit active avec 30 heures d'autonomie",
+                Prix = 129.50m,
+                Image = "/images/casque.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 5,
+                Nom = "Webcam HD",
+                Description = "Webcam 1080p avec microphone intégré et couvercle de confidentialité",
+                Prix = 59.00m,
+                Image = "/images/webcam.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 6,
+                Nom = "Support pour ordinateur portable",
+                Description = "Support en aluminium réglable en hauteur et pliable",
+                Prix = 34.99m,
+                Image = "/images/support.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 7,
+                Nom = "Hub USB-C 7 en 1",
+                Description = "Hub avec HDMI, ports USB-A, lecteur de cartes SD et recharge 100 W",
+                Prix = 44.95m,
+                Image = "/images/hub.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
+            },
+            new Produit
+            {
+                Id = 8,
+                Nom = "Tapis de bureau XL",
+                Description = "Grand tapis antidérapant en tissu pour clavier et souris",
+                Prix = 24.99m,
+                Image = "/images/tapis.jpg",
+                Quantite = 10,
+                IsAvailable = true,
+                CategorieId = 1
             }
         );
         

@@ -5,7 +5,7 @@ import "../styles/products.css";
 
 type SortOption = "default" | "price-asc" | "price-desc";
 
-function Catalogue({ products }: CatalogueProps) {
+function Catalogue({ products, onAddToCart }: CatalogueProps) {
   const [search, setSearch] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -18,8 +18,8 @@ function Catalogue({ products }: CatalogueProps) {
 
     const result = products.filter((p) => {
       const matchesSearch =
-        p.name.toLowerCase().includes(query) ||
-        p.description.toLowerCase().includes(query);
+          p.name.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query);
       return matchesSearch && p.price >= min && p.price <= max;
     });
 
@@ -30,62 +30,62 @@ function Catalogue({ products }: CatalogueProps) {
   }, [products, search, minPrice, maxPrice, sort]);
 
   return (
-    <div className="catalogue">
-      <div className="catalogue-filters">
-        <input
-          className="catalogue-input catalogue-search"
-          type="search"
-          placeholder="Rechercher un produit"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <label className="catalogue-label">
-          Prix min
+      <div className="catalogue">
+        <div className="catalogue-filters">
           <input
-            className="catalogue-input catalogue-price"
-            type="number"
-            min="0"
-            value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
+              className="catalogue-input catalogue-search"
+              type="search"
+              placeholder="Rechercher un produit"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
           />
-        </label>
 
-        <label className="catalogue-label">
-          Prix max
-          <input
-            className="catalogue-input catalogue-price"
-            type="number"
-            min="0"
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-          />
-        </label>
+          <label className="catalogue-label">
+            Prix min
+            <input
+                className="catalogue-input catalogue-price"
+                type="number"
+                min="0"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+            />
+          </label>
 
-        <label className="catalogue-label">
-          Trier par
-          <select
-            className="catalogue-input"
-            value={sort}
-            onChange={(e) => setSort(e.target.value as SortOption)}
-          >
-            <option value="default">Par défaut</option>
-            <option value="price-asc">Prix croissant</option>
-            <option value="price-desc">Prix décroissant</option>
-          </select>
-        </label>
-      </div>
+          <label className="catalogue-label">
+            Prix max
+            <input
+                className="catalogue-input catalogue-price"
+                type="number"
+                min="0"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+            />
+          </label>
 
-      {visibleProducts.length === 0 ? (
-        <p className="catalogue-empty">Aucun produit trouvé.</p>
-      ) : (
-        <div className="products-grid">
-          {visibleProducts.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
+          <label className="catalogue-label">
+            Trier par
+            <select
+                className="catalogue-input"
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortOption)}
+            >
+              <option value="default">Par défaut</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </label>
         </div>
-      )}
-    </div>
+
+        {visibleProducts.length === 0 ? (
+            <p className="catalogue-empty">Aucun produit trouvé.</p>
+        ) : (
+            <div className="products-grid">
+              {visibleProducts.map((p) => (
+                  <ProductCard key={p.id} product={p} onAddToCart={onAddToCart} />
+              ))}
+            </div>
+        )}
+      </div>
   );
 }
 export default Catalogue;

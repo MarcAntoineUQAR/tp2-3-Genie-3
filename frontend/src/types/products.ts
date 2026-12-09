@@ -9,10 +9,12 @@ export interface Product {
 
 export interface CatalogueProps {
   products: Product[];
+  onAddToCart: (product: Product, quantity: number) => void;
 }
 
 export interface ProductCardProps {
   product: Product;
+  onAddToCart: (product: Product, quantity: number) => void;
 }
 
 export interface ProductDetailsProps {
@@ -23,11 +25,4 @@ export interface ProductDetailsProps {
 export interface CartItem {
   product: Product;
   quantity: number;
-}
-
-export interface ShoppingCartProps {
-  items: CartItem[];
-  onQuantityChange: (productId: string, quantity: number) => void;
-  onRemove: (productId: string) => void;
-  onCheckout: () => void;
 }
