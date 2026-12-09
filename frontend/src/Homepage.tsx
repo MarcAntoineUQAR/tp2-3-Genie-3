@@ -1,4 +1,4 @@
-import {Routes, Route, Link, useParams} from 'react-router-dom';
+import {Routes, Route, Link, useParams, Navigate} from 'react-router-dom';
 import EditAccount from "./account/editAccount";
 import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
@@ -12,7 +12,6 @@ import "./styles/homepage.css";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCartShopping, faRightFromBracket} from "@fortawesome/free-solid-svg-icons";
 
-
 import {productsMockData} from "./mockData/mockProducts";
 import {ordersMockData} from "./mockData/mockOrders";
 import {checkoutPropsMock} from './mockData/mockCheckout';
@@ -21,8 +20,6 @@ import {ordersMockData2} from "./mockData/orders-2";
 import ProtectedRoute from "./ProtectedRoute";
 import { useNavigate } from "react-router-dom";
 import type { Product } from "./types/products";
-
-const handleAddToCart = (product: Product, quantity: number) => addToCart(product.id, quantity);
 
 function Home() {
     return (
@@ -59,21 +56,6 @@ function Home() {
             </div>
         </div>
     );
-}
-
-function ProductDetailsRoute() {
-    const { id } = useParams();
-    const product = productsMockData.find((p) => p.id === id);
-
-    if (!product) {
-        return (
-            <main className="product-details-page">
-                <p className="catalogue-empty">Produit introuvable.</p>
-            </main>
-        );
-    }
-
-    return <ProductDetails product={product} onAddToCart={handleAddToCart}/>;
 }
 
 function Homepage() {
@@ -114,14 +96,16 @@ function Homepage() {
             <Routes>
                 <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
                 <Route path="/edit-account" element={<ProtectedRoute><EditAccount/></ProtectedRoute>}/>
-                <Route path="/products" element={<ProtectedRoute><Catalogue products={productsMockData} onAddToCart={handleAddToCart}/></ProtectedRoute>}/>
+                <Route path="/products" element={<ProtectedRoute><Catalogue/></ProtectedRoute>}/>
                 <Route path="/cart" element={<ProtectedRoute><ShoppingCart/></ProtectedRoute>}/>
                 <Route path="/history" element={<ProtectedRoute><ListHistory orders={ordersMockData}/></ProtectedRoute>}/>
                 <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
 
-                <Route path="/product/:id" element={<ProtectedRoute><ProductDetailsRoute/></ProtectedRoute>}/>
+                {/* <Route path="/product/:id" element={<ProtectedRoute><ProductDetailsRoute/></ProtectedRoute>}/> */}
                 <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
+                <Route path="*" element={<Navigate to="/404" replace />} />
+                
             </Routes>
         </>
     );
