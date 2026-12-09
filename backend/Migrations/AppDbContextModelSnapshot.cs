@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208171803_HashPasswords";
+    public override string LastMigrationId => "20261209201010_test";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -355,21 +355,89 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 1,
                         CategorieId = 1,
-                        Description = "Clavier RGB",
+                        Description = "Clavier sans fil avec rétroéclairage et interrupteurs silencieux",
+                        Image = "/images/clavier.jpg",
                         IsAvailable = true,
                         Nom = "Clavier mécanique",
-                        Prix = 99.99m,
+                        Prix = 89.99m,
                         Quantite = 10
                     },
                     new
                     {
                         Id = 2,
-                        CategorieId = 2,
-                        Description = "T-Shirt de couleur rouge",
+                        CategorieId = 1,
+                        Description = "Souris verticale rechargeable pour réduire la fatigue du poignet",
+                        Image = "/images/souris.jpg",
                         IsAvailable = true,
-                        Nom = "T-Shirt",
-                        Prix = 29.99m,
-                        Quantite = 20
+                        Nom = "Souris ergonomique",
+                        Prix = 49.99m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 3,
+                        CategorieId = 1,
+                        Description = "Moniteur QHD avec dalle IPS et taux de rafraîchissement de 144 Hz",
+                        Image = "/images/ecran.jpg",
+                        IsAvailable = true,
+                        Nom = "Écran 27 pouces",
+                        Prix = 349.99m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 4,
+                        CategorieId = 1,
+                        Description = "Casque à réduction de bruit active avec 30 heures d'autonomie",
+                        Image = "/images/casque.jpg",
+                        IsAvailable = true,
+                        Nom = "Casque audio Bluetooth",
+                        Prix = 129.50m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 5,
+                        CategorieId = 1,
+                        Description = "Webcam 1080p avec microphone intégré et couvercle de confidentialité",
+                        Image = "/images/webcam.jpg",
+                        IsAvailable = true,
+                        Nom = "Webcam HD",
+                        Prix = 59.00m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 6,
+                        CategorieId = 1,
+                        Description = "Support en aluminium réglable en hauteur et pliable",
+                        Image = "/images/support.jpg",
+                        IsAvailable = true,
+                        Nom = "Support pour ordinateur portable",
+                        Prix = 34.99m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 7,
+                        CategorieId = 1,
+                        Description = "Hub avec HDMI, ports USB-A, lecteur de cartes SD et recharge 100 W",
+                        Image = "/images/hub.jpg",
+                        IsAvailable = true,
+                        Nom = "Hub USB-C 7 en 1",
+                        Prix = 44.95m,
+                        Quantite = 10
+                    },
+                    new
+                    {
+                        Id = 8,
+                        CategorieId = 1,
+                        Description = "Grand tapis antidérapant en tissu pour clavier et souris",
+                        Image = "/images/tapis.jpg",
+                        IsAvailable = true,
+                        Nom = "Tapis de bureau XL",
+                        Prix = 24.99m,
+                        Quantite = 10
                     });
             });
 
