@@ -1,11 +1,11 @@
 import { useState } from "react";
 import type { ProductDetailsProps } from "../types/products";
-import ProductImage from "../productImage";
+import ProductImage from "../componants/productImage";
 import "../styles/products.css";
 
 
 function ProductDetails({ product, onAddToCart }: ProductDetailsProps) {
-  const { name, description, price, imageUrl } = product;
+  const { name, description, price, image, isAvailable } = product;
   const [quantity, setQuantity] = useState(1);
 
   const handleQuantityChange = (value: string) => {
@@ -16,7 +16,7 @@ function ProductDetails({ product, onAddToCart }: ProductDetailsProps) {
   return (
   <main className="product-details-page">
     <section className="product-details">
-      <ProductImage src={imageUrl} alt={name} />
+      <ProductImage src={image} alt={name} />
 
       <div className="product-details-info">
         <h1 className="product-details-name">{name}</h1>
