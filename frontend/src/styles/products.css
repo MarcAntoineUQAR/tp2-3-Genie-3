@@ -153,6 +153,15 @@
     font-weight: bold;
 }
 
+.product-card-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
 /* ==========================================================
    Product details
    ========================================================== */

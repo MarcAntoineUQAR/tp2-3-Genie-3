@@ -46,6 +46,9 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+builder.Services.AddScoped<ICartRepository, CartRepository>();
+builder.Services.AddScoped<ICartService, CartService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

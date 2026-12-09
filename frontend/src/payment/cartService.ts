@@ -1,0 +1,64 @@
+import type { CartItem } from "../types/products";
+
+interface CartResponse {
+    items: {
+        productId: number;
+        name: string;
+        imageUrl: string | null;
+        unitPrice: number;
+        quantity: number;
+    }[];
+    subtotal: number;
+    taxes: number;
+    total: number;
+}
+
+export interface Cart {
+    items: CartItem[];
+    subtotal: number;
+    taxes: number;
+    total: number;
+}
+
+const toCart = (data: CartResponse): Cart => ({
+    items: data.items.map((item) => ({
+        product: {
+            id: String(item.productId),
+            name: item.name,
+            description: "",
+            price: item.unitPrice,
+            imageUrl: item.imageUrl ?? "",
+            available: true,
+        },
+        quantity: item.quantity,
+    })),
+    subtotal: data.subtotal,
+    taxes: data.taxes,
+    total: data.total,
+});
+
+const request = async (path: string, method = "GET", body?: object): Promise<Cart> => {
+    const response = await fetch(`/api/cart${path}`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: body ? JSON.stringify(body) : undefined,
+    });
+
+    if (!response.ok) {
+        throw new Error("Cart request failed");
+    }
+
+    return toCart(await response.json());
+};
+
+export const getCart = () => request("");
+
+export const addToCart = (productId: string, quantity: number) =>
+    request("/items", "POST", { productId: Number(productId), quantity });
+
+export const updateQuantity = (productId: string, quantity: number) =>
+    request(`/items/${productId}`, "PUT", { quantity });
+
+export const removeFromCart = (productId: string) =>
+    request(`/items/${productId}`, "DELETE");
