@@ -2,6 +2,7 @@ using backend;
 using backend.Core.Interfaces;
 using backend.Core.Services;
 using backend.Infrastructure.Repositories;
+using backend.Infrastructures;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,6 +46,8 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
