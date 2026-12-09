@@ -9,7 +9,7 @@ namespace backend.Controllers
     public class ProductController(IProductService service) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<GetProductRequest>> GetProducts(GetProductsRequest request)
+        public async Task<ActionResult<GetProductsResponse>> GetProducts(GetProductsRequest request)
         {
             var products = await service.GetProductsAsync(request.ToCommand());
             return Ok(GetProductsResponse.From(products));
