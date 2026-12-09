@@ -11,7 +11,7 @@ function NewAccount() {
     const [error, setError] = useState("");
     const navigate = useNavigate();
 
-    const handleCreateCompte = async (e: { preventDefault: () => void; }) => {
+    const handleCreateAccount = async (e: { preventDefault: () => void; }) => {
         e.preventDefault();
         setError("");
         try {
@@ -43,7 +43,7 @@ function NewAccount() {
     }
 
     return(<div className={'background'}>
-        <form onSubmit={handleCreateCompte} className={'form'}>
+        <form onSubmit={handleCreateAccount} className={'form'}>
             <h1 className={'form-title'}>Création d'un nouveau compte</h1>
             <div className={'form-group'}>
                 <label htmlFor={"name"}>Nom</label>

@@ -22,4 +22,11 @@ public class AccountRepository(AppDbContext db) : IAccountRepository
     {
         return await db.Comptes.FirstOrDefaultAsync(a => a.Id == id, ct);
     }
+
+    public async Task<int> UpdateAsync(Compte account, CancellationToken ct = default)
+    {
+        db.Comptes.Update(account);
+        var result = await db.SaveChangesAsync();
+        return result;
+    }
 }

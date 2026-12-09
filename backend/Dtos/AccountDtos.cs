@@ -9,6 +9,5 @@ public class AccountDtos
         [Required] int Id,
         [Required] string Name,
         [Required] string Email,
-        [Required] string Password,
         [Required] string Telephone);
 }
