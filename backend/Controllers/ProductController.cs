@@ -9,21 +9,33 @@ namespace backend.Controllers
     public class ProductController(IProductService service) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<GetProductsResponse>> GetProducts(GetProductsRequest request)
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts([FromQuery] GetProductsRequest request)
         {
             var products = await service.GetProductsAsync(request.ToCommand());
-            return Ok(GetProductsResponse.From(products));
+            if (!products.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(products.Select(ProductDto.From));
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<GetProductResponse>> GetProduct(int id)
+        public async Task<ActionResult<ProductDto>> GetProduct([FromQuery] int id)
         {
             var product = await service.GetProductByIdAsync(id);
             if (product == null)
             {
                 return NotFound();
             }
-            return Ok(GetProductResponse.From(product));
+            return Ok(ProductDto.From(product));
+        }
+
+        [HttpGet("categories")]
+        public async Task<ActionResult<IEnumerable<CategorieDto>>> GetCategories()
+        {
+            var categories = await service.GetCategoriesAsync();
+            return Ok(categories.Select(CategorieDto.From));
         }
     }
 }
