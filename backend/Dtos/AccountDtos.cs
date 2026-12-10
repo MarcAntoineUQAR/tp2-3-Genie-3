@@ -9,5 +9,17 @@ public class AccountDtos
         [Required] int Id,
         [Required] string Name,
         [Required] string Email,
-        [Required] string Telephone);
+        [Required] string Telephone,
+        List<AddressResponse> Locations);
+
+    public record AddressResponse(
+        int Id,
+        bool IsPrincipal,
+        string Street,
+        string City,
+        string PostalCode,
+        string Country,
+        int HouseNumber,
+        int? ApartmentNumber
+    );
 }

@@ -19,7 +19,25 @@ public class AccountController(IAccountService accountService) : ControllerBase
             return Unauthorized();
 
         var account = await accountService.GetByIdAsync(id, cancellationToken);
-        return Ok(new AccountDtos.AccountResponse(account.Id, account.Nom, account.Courriel, account.Telephone));
+        return Ok(
+            new AccountDtos.AccountResponse(
+                account.Id,
+                account.Nom,
+                account.Courriel,
+                account.Telephone,
+                account.Adresses
+                        .Select(a => new AccountDtos.AddressResponse(
+                            a.Id,
+                            a.IsPrincipal,
+                            a.Rue,
+                            a.Ville,
+                            a.CodePostal,
+                            a.Pays,
+                            a.numPorte,
+                            a.numAppart
+                        )).ToList()
+            )
+        );
     }
 
     [Authorize]

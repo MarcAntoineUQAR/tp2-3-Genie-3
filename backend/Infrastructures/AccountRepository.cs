@@ -20,7 +20,7 @@ public class AccountRepository(AppDbContext db) : IAccountRepository
 
     public async Task<Compte> GetByIdAsync(int id, CancellationToken ct = default)
     {
-        return await db.Comptes.FirstOrDefaultAsync(a => a.Id == id, ct);
+        return await db.Comptes.Include(c => c.Adresses).FirstOrDefaultAsync(a => a.Id == id, ct);
     }
 
     public async Task<int> UpdateAsync(Compte account, CancellationToken ct = default)
