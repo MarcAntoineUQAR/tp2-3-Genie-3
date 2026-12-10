@@ -1,5 +1,5 @@
-import type {CartItem, Product} from "../types/products";
-import type {OrderItemStatus, STATUS} from "../constants";
+import type {Product} from "./products";
+import type {OrderItemStatus, STATUS} from "@/constants";
 
 export type OrderStatus = keyof typeof STATUS;
 
