@@ -1,6 +1,13 @@
 // api/products.ts
 import type { Product, ProductFilters, Category } from "@/types/products";
 
+export class ProductNotFoundError extends Error {
+  constructor(message = "Produit non trouvé.") {
+    super(message);
+    this.name = "ProductNotFoundError";
+  }
+}
+
 export async function fetchProducts(
   filters: ProductFilters,
   signal?: AbortSignal
@@ -16,11 +23,32 @@ export async function fetchProducts(
   const url = query ? `/api/products?${query}` : "/api/products";
 
   const response = await fetch(url, { signal });
+  if (response.status === 404) {
+    throw new ProductNotFoundError();
+  }
+
   if (!response.ok) {
     throw new Error(`Failed to fetch products (${response.status})`);
   }
 
   return (await response.json()) as Product[];
+}
+
+export async function fetchProductById(
+  id: number,
+  signal?: AbortSignal
+): Promise<Product> {
+  const response = await fetch(`/api/products/${id}`, {signal});
+
+  if (response.status === 404) {
+    throw new ProductNotFoundError();
+  }
+
+  if (!response.ok) {
+    throw new Error(`Erreur lors du chargement du produit (${response.status})`);
+  }
+
+  return (await response.json()) as Product;
 }
 
 export async function fetchCategories(
