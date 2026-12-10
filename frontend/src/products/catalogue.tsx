@@ -1,6 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import ProductCard from "./productCard";
 import { fetchProducts, fetchCategories } from "@/service/productsService";
+import { FetchAddProductToCart } from "@/service/cartService";
 import type { Product, ProductFilters, Category } from "@/types/products";
 import "@/styles/products.css";
 
@@ -159,7 +160,7 @@ function Catalogue() {
       ) : (
         <div className="products-grid">
           {products.map((p) => (
-            <ProductCard key={p.id} product={p} onAddToCart={() => {}} />
+            <ProductCard key={p.id} product={p} onAddToCart={() => FetchAddProductToCart(p.id, 1)} />
           ))}
         </div>
       )}

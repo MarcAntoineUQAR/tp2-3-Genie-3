@@ -21,7 +21,7 @@ namespace backend.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<ProductDto>> GetProduct([FromQuery] int id)
+        public async Task<ActionResult<ProductDto>> GetProduct(int id)
         {
             var product = await service.GetProductByIdAsync(id);
             if (product == null)

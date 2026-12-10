@@ -101,7 +101,7 @@ function Homepage() {
                 <Route path="/history" element={<ProtectedRoute><ListHistory orders={ordersMockData}/></ProtectedRoute>}/>
                 <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
 
-                {/* <Route path="/product/:id" element={<ProtectedRoute><ProductDetailsRoute/></ProtectedRoute>}/> */}
+                <Route path="/products/:id" element={<ProtectedRoute><ProductDetails/></ProtectedRoute>}/>
                 <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="*" element={<Navigate to="/404" replace />} />

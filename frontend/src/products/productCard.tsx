@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import type { ProductCardProps } from "../types/products";
-import ProductImage from "../componants/productImage";
-import "../styles/products.css";
+import type { ProductCardProps } from "@/types/products";
+import ProductImage from "@/componants/productImage";
+import "@/styles/products.css";
 
 function ProductCard({ product, onAddToCart }: ProductCardProps) {
-    const { id, name, description, price, image, isAvailable, category } = product;
+    const { id, name, description, price, image, isAvailable } = product;
 
     return (
         <article className="product-card">
-            <Link className="product-card-link" to={`/product/${id}`}>
+            <Link className="product-card-link" to={`/products/${id}`}>
                 <ProductImage src={image} alt={name} />
                 <h3 className="product-card-name">{name}</h3>
             </Link>
