@@ -6,12 +6,17 @@ public enum StatutCommande
     EnPreparation,
     Expediee,
     Livree,
-    Annulee
+    Annulee,
+    AttenteClient
 }
 
 public class Commande
 {
     public int Id { get; set; }
+
+    public int CompteId { get; set; }
+
+    public Compte Compte { get; set; } = null!;
 
     public DateTime DateCommande { get; set; }
 
@@ -33,7 +38,5 @@ public class Commande
 
     public decimal? MontantRembourse { get; set; }
 
-    public Panier Panier { get; set; }
-
-    public int PanierId { get; set; }
+    public List<ProduitDansCommande> Produits { get; set; } = [];
 }

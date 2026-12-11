@@ -26,6 +26,7 @@ const STATUS_FROM_API: Record<string, OrderStatus> = {
     Expediee: "sent",
     Livree: "delivered",
     Annulee: "cancelled",
+    AttenteClient: "alert"
 };
 
 const DELIVERY_DELAY: Record<string, string> = {

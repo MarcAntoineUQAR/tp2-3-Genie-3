@@ -16,6 +16,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Produit> Produits { get; set; }
     public DbSet<ProduitDansPanier> ProduitDansPaniers { get; set; }
     public DbSet<Commande> Commandes { get; set; }
+    public DbSet<ProduitDansCommande> ProduitDansCommandes { get; set; }
 
     private static string HashSha256(string value)
     {
@@ -152,10 +153,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Panier>().HasData(
             new Panier { Id = 1, CompteId = 1 },
             new Panier { Id = 2, CompteId = 2 },
-            new Panier { Id = 3, CompteId = 3 },
-            new Panier { Id = 4, CompteId = 1, SousTotalPanier = 139.98m, TotalPanier = 160.94m },
-            new Panier { Id = 5, CompteId = 1, SousTotalPanier = 349.99m, TotalPanier = 402.40m },
-            new Panier { Id = 6, CompteId = 1, SousTotalPanier = 59.00m, TotalPanier = 67.84m }
+            new Panier { Id = 3, CompteId = 3 }
         );
         modelBuilder.Entity<Taxe>().HasData(
             new Taxe
@@ -292,26 +290,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(pdp => pdp.ProduitId);
 
         modelBuilder.Entity<ProduitDansPanier>().HasData(
-            new ProduitDansPanier { Id = 1, PanierId = 4, ProduitId = 1, Quantite = 1, SousTotal = 89.99m },
-            new ProduitDansPanier { Id = 2, PanierId = 4, ProduitId = 2, Quantite = 1, SousTotal = 49.99m },
-            new ProduitDansPanier { Id = 3, PanierId = 5, ProduitId = 3, Quantite = 1, SousTotal = 349.99m },
-            new ProduitDansPanier { Id = 4, PanierId = 6, ProduitId = 5, Quantite = 1, SousTotal = 59.00m }
+
         );
 
-        modelBuilder.Entity<Commande>()
-            .HasOne(c => c.Panier)
-            .WithOne(p => p.Commande)
-            .HasForeignKey<Commande>(c => c.PanierId)
-            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<ProduitDansCommande>()
+            .HasOne(pdc => pdc.Commande)
+            .WithMany(c => c.Produits)
+            .HasForeignKey(pdc => pdc.CommandeId);
+
+        modelBuilder.Entity<ProduitDansCommande>()
+            .HasOne(pdc => pdc.Produit)
+            .WithMany()
+            .HasForeignKey(pdc => pdc.ProduitId);
 
         modelBuilder.Entity<Commande>()
             .Property(c => c.Statut)
             .HasConversion<string>();
 
+        modelBuilder.Entity<Commande>()
+            .HasOne(c => c.Compte)
+            .WithMany(c => c.Commandes)
+            .HasForeignKey(c => c.CompteId);
+
         modelBuilder.Entity<Commande>().HasData(
             new Commande
             {
                 Id = 1,
+                CompteId = 1,
                 DateCommande = new DateTime(2026, 10, 25),
                 DateLivraison = new DateTime(2026, 11, 2),
                 Statut = StatutCommande.Livree,
@@ -321,24 +326,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 AdresseLivraison = "144 Rue des Pinsons, Saint-Isidore, Canada",
                 Total = 168.94m,
                 MontantPaye = 168.94m,
-                PanierId = 4
             },
             new Commande
             {
                 Id = 2,
+                CompteId = 1,
                 DateCommande = new DateTime(2026, 12, 9),
-                DateLivraison = new DateTime(2026, 12, 11),
                 Statut = StatutCommande.EnPreparation,
                 ModeLivraison = "Express",
                 FraisLivraison = 15m,
                 AdresseLivraison = "145 Rue des Pinsons, app. 200, Saint-Isidore, Canada",
                 Total = 417.40m,
                 MontantPaye = 417.40m,
-                PanierId = 5
             },
             new Commande
             {
                 Id = 3,
+                CompteId = 1,
                 DateCommande = new DateTime(2026, 10, 15),
                 DateLivraison = new DateTime(2026, 10, 20),
                 Statut = StatutCommande.Annulee,
@@ -348,7 +352,161 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 Total = 75.84m,
                 MontantPaye = 75.84m,
                 MontantRembourse = 75.84m,
-                PanierId = 6
+            },
+            new Commande
+            {
+                    Id = 4,
+                    CompteId = 1,
+                    DateCommande = new DateTime(2026, 12, 10),
+                    Statut = StatutCommande.Confirmee,
+                    ModeLivraison = "Standard",
+                    FraisLivraison = 8m,
+                    AdresseLivraison = "123 Rue dans Lévis, Lévis, Canada",
+                    Total = 168.94m,
+                    MontantPaye = 168.94m,
+            },
+            new Commande
+            {
+                Id = 5,
+                CompteId = 1,
+                DateCommande = new DateTime(2026, 12, 11),
+                DateLivraison = new DateTime(2026, 12, 15),
+                Statut = StatutCommande.Expediee,
+                NumeroSuivi = "CA987654321",
+                ModeLivraison = "Express",
+                FraisLivraison = 15m,
+                AdresseLivraison = "123 Rue dans Lévis, Lévis, Canada",
+                Total = 163.89m,
+                MontantPaye = 163.89m
+            },
+            new Commande
+            {
+                Id = 6,
+                CompteId = 1,
+                DateCommande = new DateTime(2026, 12, 11),
+                Statut = StatutCommande.AttenteClient,
+
+                NumeroSuivi = null,
+                DateLivraison = null,
+
+                ModeLivraison = "Standard",
+                FraisLivraison = 8m,
+
+                AdresseLivraison = "Rue dans Lévis 2, Lévis, Canada",
+
+                Total = 331.50m,
+                MontantPaye = 331.50m
+            }
+        );
+
+        modelBuilder.Entity<ProduitDansCommande>().HasData(
+            new ProduitDansCommande
+            {
+                Id = 1,
+                CommandeId = 1,
+                ProduitId = 1,
+                Quantite = 1,
+                PrixUnitaire = 89.99m,
+                SousTotal = 89.99m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 2,
+                CommandeId = 1,
+                ProduitId = 2,
+                Quantite = 1,
+                PrixUnitaire = 49.99m,
+                SousTotal = 49.99m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 3,
+                CommandeId = 2,
+                ProduitId = 3,
+                Quantite = 1,
+                PrixUnitaire = 349.99m,
+                SousTotal = 349.99m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 4,
+                CommandeId = 3,
+                ProduitId = 5,
+                Quantite = 1,
+                PrixUnitaire = 59.00m,
+                SousTotal = 59.00m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 5,
+                CommandeId = 4,
+                ProduitId = 1,
+                Quantite = 1,
+                PrixUnitaire = 89.99m,
+                SousTotal = 89.99m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 6,
+                CommandeId = 4,
+                ProduitId = 2,
+                Quantite = 1,
+                PrixUnitaire = 49.99m,
+                SousTotal = 49.99m,
+                EstDisponible = true
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 7,
+                CommandeId = 5,
+                ProduitId = 4,
+                Quantite = 1,
+                PrixUnitaire = 129.50m,
+                SousTotal = 129.50m,
+                EstDisponible = true
+            },
+            new ProduitDansCommande
+            {
+                Id = 8,
+                CommandeId = 6,
+                ProduitId = 1,
+                Quantite = 1,
+                PrixUnitaire = 89.99m,
+                SousTotal = 89.99m,
+                EstDisponible = false
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 9,
+                CommandeId = 6,
+                ProduitId = 3,
+                Quantite = 1,
+                PrixUnitaire = 349.99m,
+                SousTotal = 349.99m,
+                EstDisponible = false
+            },
+
+            new ProduitDansCommande
+            {
+                Id = 10,
+                CommandeId = 6,
+                ProduitId = 8,
+                Quantite = 1,
+                PrixUnitaire = 24.99m,
+                SousTotal = 24.99m,
+                EstDisponible = true
             }
         );
     }

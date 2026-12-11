@@ -35,6 +35,7 @@ function ListHistory() {
                         <p className="catalogue-empty">Aucune commande.</p>
                     ) : (
                         orders.map((order) => (
+                            console.log(order),
                             <button
                                 key={order.id}
                                 className="history-item"
