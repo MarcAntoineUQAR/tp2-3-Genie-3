@@ -16,5 +16,5 @@ public class Compte
 
     public ICollection<MethodePaiement> MethodePaiements { get; set; } = new List<MethodePaiement>();
     
-    public Panier Panier { get; set; }
+    public ICollection<Panier> Paniers { get; set; } = new List<Panier>();
 }

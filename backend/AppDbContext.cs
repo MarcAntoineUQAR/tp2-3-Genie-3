@@ -15,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Categorie> Categories { get; set; }
     public DbSet<Produit> Produits { get; set; }
     public DbSet<ProduitDansPanier> ProduitDansPaniers { get; set; }
+    public DbSet<Commande> Commandes { get; set; }
 
     private static string HashSha256(string value)
     {
@@ -145,25 +146,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             }
         );
 
-        modelBuilder.Entity<Panier>().HasOne(p => p.Compte).WithOne(c => c.Panier)
-            .HasForeignKey<Panier>(p => p.CompteId);
+        modelBuilder.Entity<Panier>().HasOne(p => p.Compte).WithMany(c => c.Paniers)
+            .HasForeignKey(p => p.CompteId);
 
         modelBuilder.Entity<Panier>().HasData(
-            new Panier
-            {
-                Id = 1,
-                CompteId = 1
-            },
-            new Panier
-            {
-                Id = 2,
-                CompteId = 2
-            },
-            new Panier
-            {
-                Id = 3,
-                CompteId = 3
-            }
+            new Panier { Id = 1, CompteId = 1 },
+            new Panier { Id = 2, CompteId = 2 },
+            new Panier { Id = 3, CompteId = 3 },
+            new Panier { Id = 4, CompteId = 1, SousTotalPanier = 139.98m, TotalPanier = 160.94m },
+            new Panier { Id = 5, CompteId = 1, SousTotalPanier = 349.99m, TotalPanier = 402.40m },
+            new Panier { Id = 6, CompteId = 1, SousTotalPanier = 59.00m, TotalPanier = 67.84m }
         );
         modelBuilder.Entity<Taxe>().HasData(
             new Taxe
@@ -179,12 +171,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 Taux = 0.09975
             }
         );
-        
+
         modelBuilder.Entity<Produit>()
             .HasOne(p => p.Categorie)
             .WithMany(c => c.Produits)
             .HasForeignKey(p => p.CategorieId);
-        
+
         modelBuilder.Entity<Categorie>().HasData(
             new Categorie
             {
@@ -288,7 +280,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 CategorieId = 1
             }
         );
-        
+
         modelBuilder.Entity<ProduitDansPanier>()
             .HasOne(pdp => pdp.Panier)
             .WithMany(p => p.ProduitDansPaniers)
@@ -298,5 +290,66 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasOne(pdp => pdp.Produit)
             .WithMany(p => p.ProduitDansPaniers)
             .HasForeignKey(pdp => pdp.ProduitId);
+
+        modelBuilder.Entity<ProduitDansPanier>().HasData(
+            new ProduitDansPanier { Id = 1, PanierId = 4, ProduitId = 1, Quantite = 1, SousTotal = 89.99m },
+            new ProduitDansPanier { Id = 2, PanierId = 4, ProduitId = 2, Quantite = 1, SousTotal = 49.99m },
+            new ProduitDansPanier { Id = 3, PanierId = 5, ProduitId = 3, Quantite = 1, SousTotal = 349.99m },
+            new ProduitDansPanier { Id = 4, PanierId = 6, ProduitId = 5, Quantite = 1, SousTotal = 59.00m }
+        );
+
+        modelBuilder.Entity<Commande>()
+            .HasOne(c => c.Panier)
+            .WithOne(p => p.Commande)
+            .HasForeignKey<Commande>(c => c.PanierId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Commande>()
+            .Property(c => c.Statut)
+            .HasConversion<string>();
+
+        modelBuilder.Entity<Commande>().HasData(
+            new Commande
+            {
+                Id = 1,
+                DateCommande = new DateTime(2026, 10, 25),
+                DateLivraison = new DateTime(2026, 11, 2),
+                Statut = StatutCommande.Livree,
+                NumeroSuivi = "1234567890",
+                ModeLivraison = "Standard",
+                FraisLivraison = 8m,
+                AdresseLivraison = "144 Rue des Pinsons, Saint-Isidore, Canada",
+                Total = 168.94m,
+                MontantPaye = 168.94m,
+                PanierId = 4
+            },
+            new Commande
+            {
+                Id = 2,
+                DateCommande = new DateTime(2026, 12, 9),
+                DateLivraison = new DateTime(2026, 12, 11),
+                Statut = StatutCommande.EnPreparation,
+                ModeLivraison = "Express",
+                FraisLivraison = 15m,
+                AdresseLivraison = "145 Rue des Pinsons, app. 200, Saint-Isidore, Canada",
+                Total = 417.40m,
+                MontantPaye = 417.40m,
+                PanierId = 5
+            },
+            new Commande
+            {
+                Id = 3,
+                DateCommande = new DateTime(2026, 10, 15),
+                DateLivraison = new DateTime(2026, 10, 20),
+                Statut = StatutCommande.Annulee,
+                ModeLivraison = "Standard",
+                FraisLivraison = 8m,
+                AdresseLivraison = "144 Rue des Pinsons, Saint-Isidore, Canada",
+                Total = 75.84m,
+                MontantPaye = 75.84m,
+                MontantRembourse = 75.84m,
+                PanierId = 6
+            }
+        );
     }
 }

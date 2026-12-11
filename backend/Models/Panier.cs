@@ -12,5 +12,7 @@ public class Panier
     
     public int CompteId { get; set; }
 
+    public Commande? Commande { get; set; }
+
     public List<ProduitDansPanier> ProduitDansPaniers { get; set; } = new();
 }
