@@ -2,7 +2,9 @@ using backend.Models;
 
 namespace backend.Dtos;
 
-public record OrderItemResponse(int ProductId, string Name, decimal UnitPrice, int Quantity);
+public record OrderItemResponse(int ProductId, string Name, decimal UnitPrice, int Quantity, bool IsAvailable);
+
+public record UpdateOrderStatusRequest(StatutCommande Status);
 
 public record OrderResponse(
     int Id,
@@ -35,6 +37,7 @@ public static OrderResponse From(Commande order) => new(
             p.ProduitId,
             p.Produit.Nom,
             p.PrixUnitaire,
-            p.Quantite))
+            p.Quantite,
+            p.EstDisponible))
         .ToList());
 }

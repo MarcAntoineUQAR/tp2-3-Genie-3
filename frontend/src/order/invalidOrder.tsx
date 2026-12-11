@@ -18,7 +18,7 @@ function InvalidOrder({order, onClose}: SingleHistoryProps) {
                 <section className="history-section">
                     {order.items.map(({product, quantity, status}) => (
                         <p key={product.id} className="history-row">
-                            <Link to={"/product"}><span>{quantity} × {product.name}</span></Link>
+                            <Link to={`/products/${product.id}`}><span>{quantity} × {product.name}</span></Link>
                             <span>{money(product.price)} / unité</span>
                             <span className={`history-modal-invalid-${status.toLowerCase()}`}>
                                     {ORDER_ITEM_STATUS[status]}

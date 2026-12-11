@@ -372,7 +372,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 DateCommande = new DateTime(2026, 12, 11),
                 DateLivraison = new DateTime(2026, 12, 15),
                 Statut = StatutCommande.Expediee,
-                NumeroSuivi = "CA987654321",
+                NumeroSuivi = "987654321",
                 ModeLivraison = "Express",
                 FraisLivraison = 15m,
                 AdresseLivraison = "123 Rue dans Lévis, Lévis, Canada",

@@ -17,4 +17,18 @@ public class OrderRepository(AppDbContext db) : IOrderRepository
             .OrderByDescending(c => c.DateCommande)
             .ThenByDescending(c => c.Id)
             .ToListAsync(ct);
+
+    public async Task<Commande?> GetByIdAsync(
+        int id,
+        CancellationToken ct = default)
+    {
+        return await db.Commandes
+            .FirstOrDefaultAsync(c => c.Id == id, ct);
+    }
+
+    public async Task SaveChangesAsync(
+        CancellationToken ct = default)
+    {
+        await db.SaveChangesAsync(ct);
+    }
 }
