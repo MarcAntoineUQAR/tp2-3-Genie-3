@@ -11,7 +11,7 @@ public class CartRepository(AppDbContext db) : ICartRepository
         var cart = await db.Paniers
             .Include(p => p.ProduitDansPaniers.OrderBy(l => l.Id))
             .ThenInclude(l => l.Produit)
-            .FirstOrDefaultAsync(p => p.CompteId == accountId, ct);
+            .FirstOrDefaultAsync(p => p.CompteId == accountId && p.Commande == null, ct);
 
         if (cart is not null)
             return cart;

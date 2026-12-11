@@ -1,9 +1,8 @@
-import {Routes, Route, Link, useParams, Navigate} from 'react-router-dom';
+import {Routes, Route, Link, Navigate} from 'react-router-dom';
 import EditAccount from "./account/editAccount";
 import Catalogue from "./products/catalogue";
 import ProductDetails from "./products/productDetails";
 import ShoppingCart from "./payment/shoppingCart";
-import { addToCart } from "./payment/cartService";
 import ListHistory from "./order/listHistory";
 import CheckoutForm from "./checkout/checkoutForm";
 import ListOrder from "./order/listOrder";
@@ -11,15 +10,11 @@ import ListOrder from "./order/listOrder";
 import "./styles/homepage.css";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCartShopping, faRightFromBracket} from "@fortawesome/free-solid-svg-icons";
-
-import {productsMockData} from "./mockData/mockProducts";
-import {ordersMockData} from "./mockData/mockOrders";
 import {checkoutPropsMock} from './mockData/mockCheckout';
 import Login from "./account/login";
 import {ordersMockData2} from "./mockData/orders-2";
 import ProtectedRoute from "./ProtectedRoute";
 import { useNavigate } from "react-router-dom";
-import type { Product } from "./types/products";
 
 function Home() {
     return (
@@ -98,14 +93,14 @@ function Homepage() {
                 <Route path="/edit-account" element={<ProtectedRoute><EditAccount/></ProtectedRoute>}/>
                 <Route path="/products" element={<ProtectedRoute><Catalogue/></ProtectedRoute>}/>
                 <Route path="/cart" element={<ProtectedRoute><ShoppingCart/></ProtectedRoute>}/>
-                <Route path="/history" element={<ProtectedRoute><ListHistory orders={ordersMockData}/></ProtectedRoute>}/>
+                <Route path="/history" element={<ProtectedRoute><ListHistory/></ProtectedRoute>}/>
                 <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
 
                 <Route path="/products/:id" element={<ProtectedRoute><ProductDetails/></ProtectedRoute>}/>
                 <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="*" element={<Navigate to="/404" replace />} />
-                
+
             </Routes>
         </>
     );
