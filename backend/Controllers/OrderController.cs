@@ -19,4 +19,12 @@ public class OrderController(IOrderService orders) : ControllerBase
         var list = await orders.GetOrdersAsync(AccountId, ct);
         return Ok(list.Select(OrderResponse.From).ToList());
     }
+
+    [HttpPut("{orderId}/status")]
+    public async Task<IActionResult> UpdateStatus(int orderId, UpdateOrderStatusRequest request, CancellationToken ct)
+    {
+        await orders.UpdateStatusAsync(orderId, request.Status, ct);
+
+        return NoContent();
+    }
 }

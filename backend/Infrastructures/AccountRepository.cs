@@ -15,6 +15,14 @@ public class AccountRepository(AppDbContext db) : IAccountRepository
     public async Task AddAsync(Compte account, CancellationToken ct = default)
     {
         db.Comptes.Add(account);
+
+        await db.SaveChangesAsync(ct);
+
+        db.Paniers.Add(new Panier
+        {
+            CompteId = account.Id
+        });
+
         await db.SaveChangesAsync(ct);
     }
 

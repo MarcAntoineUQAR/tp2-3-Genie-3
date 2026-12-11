@@ -12,7 +12,6 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCartShopping, faRightFromBracket} from "@fortawesome/free-solid-svg-icons";
 import {checkoutPropsMock} from './mockData/mockCheckout';
 import Login from "./account/login";
-import {ordersMockData2} from "./mockData/orders-2";
 import ProtectedRoute from "./ProtectedRoute";
 import { useNavigate } from "react-router-dom";
 
@@ -94,7 +93,7 @@ function Homepage() {
                 <Route path="/products" element={<ProtectedRoute><Catalogue/></ProtectedRoute>}/>
                 <Route path="/cart" element={<ProtectedRoute><ShoppingCart/></ProtectedRoute>}/>
                 <Route path="/history" element={<ProtectedRoute><ListHistory/></ProtectedRoute>}/>
-                <Route path="/order" element={<ProtectedRoute><ListOrder orders={ordersMockData2}/></ProtectedRoute>}/>
+                <Route path="/order" element={<ProtectedRoute><ListOrder/></ProtectedRoute>}/>
 
                 <Route path="/products/:id" element={<ProtectedRoute><ProductDetails/></ProtectedRoute>}/>
                 <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>

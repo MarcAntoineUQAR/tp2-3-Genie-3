@@ -42,7 +42,7 @@ function ListHistory() {
                                 onClick={() => setSelected(order)}
                             >
                                 <span className="history-item-number">Commande #{order.id}</span>
-                                <span className="history-item-date">Livraison : {order.deliveryDate}</span>
+                                <span className="history-item-date">Livraison : {order.deliveryDate ? order.deliveryDate : "Pas encore disponible" }</span>
                                 <span className={`history-status history-status-${order.status}`}>
                                     {STATUS[order.status]}
                                 </span>

@@ -17,6 +17,7 @@ interface OrderResponse {
         name: string;
         unitPrice: number;
         quantity: number;
+        isAvailable: boolean;
     }[];
 }
 
@@ -26,6 +27,16 @@ const STATUS_FROM_API: Record<string, OrderStatus> = {
     Expediee: "sent",
     Livree: "delivered",
     Annulee: "cancelled",
+    AttenteClient: "alert"
+};
+
+const STATUS_TO_API: Record<OrderStatus, string> = {
+    confirmed: "Confirmee",
+    pending: "EnPreparation",
+    sent: "Expediee",
+    delivered: "Livree",
+    cancelled: "Annulee",
+    alert: "AttenteClient"
 };
 
 const DELIVERY_DELAY: Record<string, string> = {
@@ -50,7 +61,7 @@ const toOrder = (data: OrderResponse): Order => ({
             isAvailable: true,
         },
         quantity: item.quantity,
-        status: "AVAILABLE" as const,
+        status: item.isAvailable ? "AVAILABLE" : "UNAVAILABLE",
     })),
     total: data.total,
     amountPaid: data.amountPaid,
@@ -71,4 +82,29 @@ export async function FetchOrders(): Promise<Order[]> {
 
     const data: OrderResponse[] = await response.json();
     return data.map(toOrder);
+}
+
+export async function UpdateOrderStatus(
+    orderId: string,
+    status: OrderStatus
+) {
+    const response = await fetch(
+        `/api/orders/${orderId}/status`,
+        {
+            method: "PUT",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                status: STATUS_TO_API[status],
+            }),
+        }
+    );
+
+    if (!response.ok) {
+        const error = await response.text();
+        console.error("Erreur backend :", error);
+        throw new Error(error);
+    }
 }

@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211184334_InitialCreate";
+    public override string LastMigrationId => "20261211220412_RefactorCommande3";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -160,6 +160,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("longtext");
 
+                b.Property<int>("CompteId")
+                    .HasColumnType("int");
+
                 b.Property<DateTime>("DateCommande")
                     .HasColumnType("datetime(6)");
 
@@ -182,9 +185,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("NumeroSuivi")
                     .HasColumnType("longtext");
 
-                b.Property<int>("PanierId")
-                    .HasColumnType("int");
-
                 b.Property<string>("Statut")
                     .IsRequired()
                     .HasColumnType("longtext");
@@ -194,8 +194,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("PanierId")
-                    .IsUnique();
+                b.HasIndex("CompteId");
 
                 b.ToTable("Commandes");
 
@@ -204,13 +203,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 1,
                         AdresseLivraison = "144 Rue des Pinsons, Saint-Isidore, Canada",
+                        CompteId = 1,
                         DateCommande = new DateTime(2026, 10, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         DateLivraison = new DateTime(2026, 11, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         FraisLivraison = 8m,
                         ModeLivraison = "Standard",
                         MontantPaye = 168.94m,
                         NumeroSuivi = "1234567890",
-                        PanierId = 4,
                         Statut = "Livree",
                         Total = 168.94m
                     },
@@ -218,12 +217,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 2,
                         AdresseLivraison = "145 Rue des Pinsons, app. 200, Saint-Isidore, Canada",
+                        CompteId = 1,
                         DateCommande = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        DateLivraison = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         FraisLivraison = 15m,
                         ModeLivraison = "Express",
                         MontantPaye = 417.40m,
-                        PanierId = 5,
                         Statut = "EnPreparation",
                         Total = 417.40m
                     },
@@ -231,15 +229,53 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 3,
                         AdresseLivraison = "144 Rue des Pinsons, Saint-Isidore, Canada",
+                        CompteId = 1,
                         DateCommande = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         DateLivraison = new DateTime(2026, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         FraisLivraison = 8m,
                         ModeLivraison = "Standard",
                         MontantPaye = 75.84m,
                         MontantRembourse = 75.84m,
-                        PanierId = 6,
                         Statut = "Annulee",
                         Total = 75.84m
+                    },
+                    new
+                    {
+                        Id = 4,
+                        AdresseLivraison = "123 Rue dans Lévis, Lévis, Canada",
+                        CompteId = 1,
+                        DateCommande = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FraisLivraison = 8m,
+                        ModeLivraison = "Standard",
+                        MontantPaye = 168.94m,
+                        Statut = "Confirmee",
+                        Total = 168.94m
+                    },
+                    new
+                    {
+                        Id = 5,
+                        AdresseLivraison = "123 Rue dans Lévis, Lévis, Canada",
+                        CompteId = 1,
+                        DateCommande = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        DateLivraison = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FraisLivraison = 15m,
+                        ModeLivraison = "Express",
+                        MontantPaye = 163.89m,
+                        NumeroSuivi = "987654321",
+                        Statut = "Expediee",
+                        Total = 163.89m
+                    },
+                    new
+                    {
+                        Id = 6,
+                        AdresseLivraison = "Rue dans Lévis 2, Lévis, Canada",
+                        CompteId = 1,
+                        DateCommande = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        FraisLivraison = 8m,
+                        ModeLivraison = "Standard",
+                        MontantPaye = 331.50m,
+                        Statut = "AttenteClient",
+                        Total = 331.50m
                     });
             });
 
@@ -375,6 +411,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(id);
 
+                b.Property<int?>("CommandeId")
+                    .HasColumnType("int");
+
                 b.Property<int>("CompteId")
                     .HasColumnType("int");
 
@@ -385,6 +424,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("decimal(65,30)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("CommandeId");
 
                 b.HasIndex("CompteId");
 
@@ -405,27 +446,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 3,
                         CompteId = 3
-                    },
-                    new
-                    {
-                        Id = 4,
-                        CompteId = 1,
-                        SousTotalPanier = 139.98m,
-                        TotalPanier = 160.94m
-                    },
-                    new
-                    {
-                        Id = 5,
-                        CompteId = 1,
-                        SousTotalPanier = 349.99m,
-                        TotalPanier = 402.40m
-                    },
-                    new
-                    {
-                        Id = 6,
-                        CompteId = 1,
-                        SousTotalPanier = 59.00m,
-                        TotalPanier = 67.84m
                     });
             });
 
@@ -557,6 +577,143 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("backend.Models.ProduitDansCommande", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(id);
+
+                b.Property<int>("CommandeId")
+                    .HasColumnType("int");
+
+                b.Property<bool>("EstDisponible")
+                    .HasColumnType("tinyint(1)");
+
+                b.Property<decimal>("PrixUnitaire")
+                    .HasColumnType("decimal(65,30)");
+
+                b.Property<int>("ProduitId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Quantite")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("SousTotal")
+                    .HasColumnType("decimal(65,30)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CommandeId");
+
+                b.HasIndex("ProduitId");
+
+                b.ToTable("ProduitDansCommandes");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        CommandeId = 1,
+                        EstDisponible = true,
+                        PrixUnitaire = 89.99m,
+                        ProduitId = 1,
+                        Quantite = 1,
+                        SousTotal = 89.99m
+                    },
+                    new
+                    {
+                        Id = 2,
+                        CommandeId = 1,
+                        EstDisponible = true,
+                        PrixUnitaire = 49.99m,
+                        ProduitId = 2,
+                        Quantite = 1,
+                        SousTotal = 49.99m
+                    },
+                    new
+                    {
+                        Id = 3,
+                        CommandeId = 2,
+                        EstDisponible = true,
+                        PrixUnitaire = 349.99m,
+                        ProduitId = 3,
+                        Quantite = 1,
+                        SousTotal = 349.99m
+                    },
+                    new
+                    {
+                        Id = 4,
+                        CommandeId = 3,
+                        EstDisponible = true,
+                        PrixUnitaire = 59.00m,
+                        ProduitId = 5,
+                        Quantite = 1,
+                        SousTotal = 59.00m
+                    },
+                    new
+                    {
+                        Id = 5,
+                        CommandeId = 4,
+                        EstDisponible = true,
+                        PrixUnitaire = 89.99m,
+                        ProduitId = 1,
+                        Quantite = 1,
+                        SousTotal = 89.99m
+                    },
+                    new
+                    {
+                        Id = 6,
+                        CommandeId = 4,
+                        EstDisponible = true,
+                        PrixUnitaire = 49.99m,
+                        ProduitId = 2,
+                        Quantite = 1,
+                        SousTotal = 49.99m
+                    },
+                    new
+                    {
+                        Id = 7,
+                        CommandeId = 5,
+                        EstDisponible = true,
+                        PrixUnitaire = 129.50m,
+                        ProduitId = 4,
+                        Quantite = 1,
+                        SousTotal = 129.50m
+                    },
+                    new
+                    {
+                        Id = 8,
+                        CommandeId = 6,
+                        EstDisponible = false,
+                        PrixUnitaire = 89.99m,
+                        ProduitId = 1,
+                        Quantite = 1,
+                        SousTotal = 89.99m
+                    },
+                    new
+                    {
+                        Id = 9,
+                        CommandeId = 6,
+                        EstDisponible = false,
+                        PrixUnitaire = 349.99m,
+                        ProduitId = 3,
+                        Quantite = 1,
+                        SousTotal = 349.99m
+                    },
+                    new
+                    {
+                        Id = 10,
+                        CommandeId = 6,
+                        EstDisponible = true,
+                        PrixUnitaire = 24.99m,
+                        ProduitId = 8,
+                        Quantite = 1,
+                        SousTotal = 24.99m
+                    });
+            });
+
         modelBuilder.Entity("backend.Models.ProduitDansPanier", b =>
             {
                 var id = b.Property<int>("Id")
@@ -584,40 +741,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ProduitId");
 
                 b.ToTable("ProduitDansPaniers");
-
-                b.HasData(
-                    new
-                    {
-                        Id = 1,
-                        PanierId = 4,
-                        ProduitId = 1,
-                        Quantite = 1,
-                        SousTotal = 89.99m
-                    },
-                    new
-                    {
-                        Id = 2,
-                        PanierId = 4,
-                        ProduitId = 2,
-                        Quantite = 1,
-                        SousTotal = 49.99m
-                    },
-                    new
-                    {
-                        Id = 3,
-                        PanierId = 5,
-                        ProduitId = 3,
-                        Quantite = 1,
-                        SousTotal = 349.99m
-                    },
-                    new
-                    {
-                        Id = 4,
-                        PanierId = 6,
-                        ProduitId = 5,
-                        Quantite = 1,
-                        SousTotal = 59.00m
-                    });
             });
 
         modelBuilder.Entity("backend.Models.Taxe", b =>
@@ -667,13 +790,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.Commande", b =>
             {
-                b.HasOne("backend.Models.Panier", "Panier")
-                    .WithOne("Commande")
-                    .HasForeignKey("backend.Models.Commande", "PanierId")
-                    .OnDelete(DeleteBehavior.Restrict)
+                b.HasOne("backend.Models.Compte", "Compte")
+                    .WithMany("Commandes")
+                    .HasForeignKey("CompteId")
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.Navigation("Panier");
+                b.Navigation("Compte");
             });
 
         modelBuilder.Entity("backend.Models.MethodePaiement", b =>
@@ -689,11 +812,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.Panier", b =>
             {
+                b.HasOne("backend.Models.Commande", "Commande")
+                    .WithMany()
+                    .HasForeignKey("CommandeId");
+
                 b.HasOne("backend.Models.Compte", "Compte")
                     .WithMany("Paniers")
                     .HasForeignKey("CompteId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("Commande");
 
                 b.Navigation("Compte");
             });
@@ -707,6 +836,25 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Categorie");
+            });
+
+        modelBuilder.Entity("backend.Models.ProduitDansCommande", b =>
+            {
+                b.HasOne("backend.Models.Commande", "Commande")
+                    .WithMany("Produits")
+                    .HasForeignKey("CommandeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("backend.Models.Produit", "Produit")
+                    .WithMany()
+                    .HasForeignKey("ProduitId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Commande");
+
+                b.Navigation("Produit");
             });
 
         modelBuilder.Entity("backend.Models.ProduitDansPanier", b =>
@@ -733,9 +881,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Produits");
             });
 
+        modelBuilder.Entity("backend.Models.Commande", b =>
+            {
+                b.Navigation("Produits");
+            });
+
         modelBuilder.Entity("backend.Models.Compte", b =>
             {
                 b.Navigation("Adresses");
+
+                b.Navigation("Commandes");
 
                 b.Navigation("MethodePaiements");
 
@@ -744,8 +899,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("backend.Models.Panier", b =>
             {
-                b.Navigation("Commande");
-
                 b.Navigation("ProduitDansPaniers");
             });
 
