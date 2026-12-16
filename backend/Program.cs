@@ -66,6 +66,9 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
+builder.Services.AddScoped<IEmailSender, FileEmailSender>();
+builder.Services.AddScoped<IOrderPublisher, XmlOrderPublisher>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

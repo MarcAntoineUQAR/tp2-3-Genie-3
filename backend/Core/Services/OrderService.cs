@@ -6,7 +6,12 @@ namespace backend.Core.Services;
 public class EmptyCartException()
     : Exception("The cart is empty.");
 
-public class OrderService(IOrderRepository orders, ICartService carts) : IOrderService
+public class OrderService(
+    IOrderRepository orders,
+    ICartService carts,
+    IAccountRepository accounts,
+    IOrderPublisher publisher,
+    IEmailSender emails) : IOrderService
 {
     public Task<List<Commande>> GetOrdersAsync(int accountId, CancellationToken ct = default) =>
         orders.GetByAccountAsync(accountId, ct);
@@ -22,6 +27,10 @@ public class OrderService(IOrderRepository orders, ICartService carts) : IOrderS
 
         summary.Cart.Commande = order;
         await orders.AddAsync(order, ct);
+        await publisher.PublishAsync(order, ct);
+
+        var account = await accounts.GetByIdAsync(accountId, ct);
+        await emails.SendAsync(CreateConfirmation(account, order), ct);
 
         return order;
     }
@@ -45,6 +54,25 @@ public class OrderService(IOrderRepository orders, ICartService carts) : IOrderS
         }
 
         await orders.SaveChangesAsync(ct);
+    }
+
+    private static Email CreateConfirmation(Compte account, Commande order)
+    {
+        var lines = order.Produits.Select(p => $"{p.Quantite} x {p.Produit.Nom} : {p.SousTotal:0.00} $");
+
+        var body = $"""
+            Bonjour {account.Nom},
+
+            Votre commande #{order.Id} est confirmée.
+
+            {string.Join(Environment.NewLine, lines)}
+
+            Frais de livraison ({order.ModeLivraison}) : {order.FraisLivraison:0.00} $
+            Total payé, taxes incluses : {order.MontantPaye:0.00} $
+            Adresse de livraison : {order.AdresseLivraison}
+            """;
+
+        return new Email(account.Courriel, $"Confirmation de la commande #{order.Id}", body);
     }
 
     private static Commande CreateOrder(int accountId, CheckoutCommand command, CartSummary summary)

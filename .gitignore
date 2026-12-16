@@ -11,6 +11,10 @@ frontend/dist/
 frontend/coverage/
 *.log
 
+# Simulation output
+simulation/courriels/*.eml
+simulation/xml/*.xml
+
 # Backend (.NET)
 backend/**/bin/
 backend/**/obj/
