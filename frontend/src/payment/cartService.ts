@@ -37,6 +37,10 @@ const toCart = (data: CartResponse): Cart => ({
     total: data.total,
 });
 
+export const CART_CHANGED = "cart-changed";
+
+export const notifyCartChanged = () => window.dispatchEvent(new Event(CART_CHANGED));
+
 const request = async (path: string, method = "GET", body?: object): Promise<Cart> => {
     const response = await fetch(`/api/cart${path}`, {
         method,
@@ -47,6 +51,10 @@ const request = async (path: string, method = "GET", body?: object): Promise<Car
 
     if (!response.ok) {
         throw new Error("Cart request failed");
+    }
+
+    if (method !== "GET") {
+        notifyCartChanged();
     }
 
     return toCart(await response.json());

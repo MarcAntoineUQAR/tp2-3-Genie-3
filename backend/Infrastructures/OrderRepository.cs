@@ -26,6 +26,14 @@ public class OrderRepository(AppDbContext db) : IOrderRepository
             .FirstOrDefaultAsync(c => c.Id == id, ct);
     }
 
+    public async Task AddAsync(
+        Commande order,
+        CancellationToken ct = default)
+    {
+        await db.Commandes.AddAsync(order, ct);
+        await db.SaveChangesAsync(ct);
+    }
+
     public async Task SaveChangesAsync(
         CancellationToken ct = default)
     {

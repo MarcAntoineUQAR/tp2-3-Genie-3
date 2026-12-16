@@ -3,10 +3,28 @@ using backend.Models;
 
 namespace backend.Core.Services;
 
-public class OrderService(IOrderRepository orders) : IOrderService
+public class EmptyCartException()
+    : Exception("The cart is empty.");
+
+public class OrderService(IOrderRepository orders, ICartService carts) : IOrderService
 {
     public Task<List<Commande>> GetOrdersAsync(int accountId, CancellationToken ct = default) =>
         orders.GetByAccountAsync(accountId, ct);
+
+    public async Task<Commande> CheckoutAsync(int accountId, CheckoutCommand command, CancellationToken ct = default)
+    {
+        var summary = await carts.GetCartAsync(accountId, ct);
+
+        if (summary.Cart.ProduitDansPaniers.Count == 0)
+            throw new EmptyCartException();
+
+        var order = CreateOrder(accountId, command, summary);
+
+        summary.Cart.Commande = order;
+        await orders.AddAsync(order, ct);
+
+        return order;
+    }
 
     public async Task UpdateStatusAsync(int orderId, StatutCommande status, CancellationToken ct = default)
     {
@@ -27,6 +45,34 @@ public class OrderService(IOrderRepository orders) : IOrderService
         }
 
         await orders.SaveChangesAsync(ct);
+    }
+
+    private static Commande CreateOrder(int accountId, CheckoutCommand command, CartSummary summary)
+    {
+        var deliveryFee = command.DeliveryMode == DeliveryMode.Express ? 15m : 8m;
+
+        return new Commande
+        {
+            CompteId = accountId,
+            DateCommande = DateTime.Now,
+            Statut = StatutCommande.EnPreparation,
+            ModeLivraison = command.DeliveryMode.ToString(),
+            FraisLivraison = deliveryFee,
+            AdresseLivraison = command.Address,
+            Total = summary.Total + deliveryFee,
+            MontantPaye = summary.Total + deliveryFee,
+            Produits = summary.Cart.ProduitDansPaniers
+                .Select(l => new ProduitDansCommande
+                {
+                    ProduitId = l.ProduitId,
+                    Produit = l.Produit,
+                    Quantite = l.Quantite,
+                    PrixUnitaire = l.Produit.Prix,
+                    SousTotal = l.SousTotal,
+                    EstDisponible = true
+                })
+                .ToList()
+        };
     }
 
     private static string GenerateTrackingNumber()
