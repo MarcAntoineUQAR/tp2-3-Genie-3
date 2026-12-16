@@ -171,3 +171,28 @@ body {
     color: #f6b17a;
     transform: scale(1.15);
 }
+
+.cart-link {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -12px;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #f6b17a;
+    color: #2d3250;
+    font-size: 0.75rem;
+    font-weight: bold;
+}

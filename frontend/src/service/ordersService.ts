@@ -1,4 +1,6 @@
+import { notifyCartChanged } from "../payment/cartService";
 import type { Order, OrderStatus } from "../types/orders";
+import type { DeliveryInfo } from "../types/checkout";
 
 interface OrderResponse {
     id: number;
@@ -82,6 +84,26 @@ export async function FetchOrders(): Promise<Order[]> {
 
     const data: OrderResponse[] = await response.json();
     return data.map(toOrder);
+}
+
+export async function PlaceOrder(delivery: DeliveryInfo): Promise<string> {
+    const response = await fetch("/api/orders/checkout", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            address: delivery.address.fullAddress,
+            deliveryMode: delivery.mode,
+        }),
+    });
+
+    if (!response.ok) {
+        throw new Error(`Une erreur s'est produite lors du paiement (${response.status})`);
+    }
+
+    const data: OrderResponse = await response.json();
+    notifyCartChanged();
+    return String(data.id);
 }
 
 export async function UpdateOrderStatus(

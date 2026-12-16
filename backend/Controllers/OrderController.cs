@@ -20,6 +20,22 @@ public class OrderController(IOrderService orders) : ControllerBase
         return Ok(list.Select(OrderResponse.From).ToList());
     }
 
+    [HttpPost("checkout")]
+    public async Task<ActionResult<OrderResponse>> Checkout(CheckoutRequest request, CancellationToken ct)
+    {
+        try
+        {
+            var order = await orders.CheckoutAsync(AccountId, request.ToCommand(), ct);
+            return Ok(OrderResponse.From(order));
+        }
+        catch (EmptyCartException)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Le panier est vide");
+        }
+    }
+
     [HttpPut("{orderId}/status")]
     public async Task<IActionResult> UpdateStatus(int orderId, UpdateOrderStatusRequest request, CancellationToken ct)
     {

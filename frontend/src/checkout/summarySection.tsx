@@ -3,25 +3,14 @@ import type { CartItem, SummarySectionProps } from "../types/checkout";
 
 type ProductId = CartItem["product"]["id"];
 
-function SummarySection({items, delivery, totals, onItemsChange, onComplete}: SummarySectionProps) {
+function SummarySection({items, delivery, totals, onQuantityChange, onRemove, onComplete}: SummarySectionProps) {
   const hasUnavailable = items.some((item) => !item.product.available);
   const canContinue = items.length > 0 && !hasUnavailable;
   const mode = DELIVERY_MODES[delivery.mode];
 
   const changeQuantity = (productId: ProductId, value: string) => {
     const parsed = Math.floor(Number(value));
-    const quantity = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
-    const item_current = items.map((item) => item.product.id === productId ? { ...item, quantity } : item);
-    console.log("item_current", item_current);
-    onItemsChange(
-      items.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
-    );
-  };
-
-  const removeItem = (productId: ProductId) => {
-    onItemsChange(items.filter((item) => item.product.id !== productId));
+    onQuantityChange(productId, Number.isNaN(parsed) || parsed < 1 ? 1 : parsed);
   };
 
   return (
@@ -73,7 +62,7 @@ function SummarySection({items, delivery, totals, onItemsChange, onComplete}: Su
             <button
               className="checkout-link-button"
               type="button"
-              onClick={() => removeItem(product.id)}
+              onClick={() => onRemove(product.id)}
             >
               Retirer
             </button>

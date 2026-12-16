@@ -10,10 +10,29 @@ import ListOrder from "./order/listOrder";
 import "./styles/homepage.css";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCartShopping, faRightFromBracket} from "@fortawesome/free-solid-svg-icons";
-import {checkoutPropsMock} from './mockData/mockCheckout';
 import Login from "./account/login";
 import ProtectedRoute from "./ProtectedRoute";
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { CART_CHANGED, getCart } from "./payment/cartService";
+
+function useCartCount() {
+    const [cartCount, setCartCount] = useState(0);
+
+    useEffect(() => {
+        const loadCartCount = () => {
+            getCart()
+                .then((cart) => setCartCount(cart.items.reduce((sum, item) => sum + item.quantity, 0)))
+                .catch(() => setCartCount(0));
+        };
+
+        loadCartCount();
+        window.addEventListener(CART_CHANGED, loadCartCount);
+        return () => window.removeEventListener(CART_CHANGED, loadCartCount);
+    }, []);
+
+    return cartCount;
+}
 
 function Home() {
     return (
@@ -54,6 +73,7 @@ function Home() {
 
 function Homepage() {
     const navigate = useNavigate();
+    const cartCount = useCartCount();
 
     const handleLogout = async () => {
         await fetch("/api/auth/logout", {
@@ -80,7 +100,10 @@ function Homepage() {
                         <Link to="/order">Commandes</Link>
                     </div>
                     <div className="third-section">
-                        <Link to="/cart"><FontAwesomeIcon icon={faCartShopping}/></Link>
+                        <Link to="/cart" className="cart-link">
+                            <FontAwesomeIcon icon={faCartShopping}/>
+                            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+                        </Link>
                         <a onClick={handleLogout}><FontAwesomeIcon icon={faRightFromBracket}/></a>
                     </div>
                 </nav>
@@ -96,7 +119,7 @@ function Homepage() {
                 <Route path="/order" element={<ProtectedRoute><ListOrder/></ProtectedRoute>}/>
 
                 <Route path="/products/:id" element={<ProtectedRoute><ProductDetails/></ProtectedRoute>}/>
-                <Route path="/checkout" element={<ProtectedRoute><CheckoutForm {...checkoutPropsMock}/></ProtectedRoute>}/>
+                <Route path="/checkout" element={<ProtectedRoute><CheckoutForm/></ProtectedRoute>}/>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="*" element={<Navigate to="/404" replace />} />
 

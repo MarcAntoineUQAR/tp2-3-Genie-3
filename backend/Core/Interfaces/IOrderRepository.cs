@@ -8,5 +8,7 @@ public interface IOrderRepository
 
     Task<Commande?> GetByIdAsync(int id, CancellationToken ct = default);
 
+    Task AddAsync(Commande order, CancellationToken ct = default);
+
     Task SaveChangesAsync(CancellationToken ct = default);
 }

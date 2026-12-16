@@ -75,7 +75,8 @@ export interface SummarySectionProps {
   items: CartItem[];
   delivery: DeliveryInfo;
   totals: OrderTotals;
-  onItemsChange: (items: CartItem[]) => void;
+  onQuantityChange: (productId: CartItem["product"]["id"], quantity: number) => void;
+  onRemove: (productId: CartItem["product"]["id"]) => void;
   onComplete: () => void;
 }
 
