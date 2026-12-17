@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import ProductImage from "@/componants/productImage";
+import ProductImage from "@/components/productImage";
 import { fetchProductById, ProductNotFoundError } from "@/service/productsService";
 import { FetchAddProductToCart } from "@/service/cartService";
 import type { Product } from "@/types/products";

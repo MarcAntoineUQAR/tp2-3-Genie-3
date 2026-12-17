@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { ProductCardProps } from "@/types/products";
-import ProductImage from "@/componants/productImage";
+import ProductImage from "@/components/productImage";
 import "@/styles/products.css";
 
 function ProductCard({ product, onAddToCart }: ProductCardProps) {

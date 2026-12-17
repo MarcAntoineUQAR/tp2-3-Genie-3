@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ProductImage from "../componants/productImage";
+import ProductImage from "../components/productImage";
 import * as cartService from "./cartService";
 import type { Cart } from "./cartService";
 import "../styles/products.css";
