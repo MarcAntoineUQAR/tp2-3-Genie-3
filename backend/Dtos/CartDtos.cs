@@ -13,7 +13,9 @@ public record CartItemResponse(
     string? ImageUrl,
     decimal UnitPrice,
     int Quantity,
-    decimal Subtotal);
+    decimal Subtotal,
+    int Stock,
+    bool IsAvailable);
 
 public record CartResponse(List<CartItemResponse> Items, decimal Subtotal, decimal Taxes, decimal Total)
 {
@@ -25,7 +27,9 @@ public record CartResponse(List<CartItemResponse> Items, decimal Subtotal, decim
                 l.Produit.Image,
                 l.Produit.Prix,
                 l.Quantite,
-                l.SousTotal))
+                l.SousTotal,
+                l.Produit.Quantite,
+                l.Produit.IsAvailable))
             .ToList(),
         summary.Subtotal,
         summary.Taxes,
