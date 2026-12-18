@@ -7,6 +7,8 @@ interface CartResponse {
         imageUrl: string | null;
         unitPrice: number;
         quantity: number;
+        stock: number;
+        isAvailable: boolean;
     }[];
     subtotal: number;
     taxes: number;
@@ -28,7 +30,9 @@ const toCart = (data: CartResponse): Cart => ({
             description: "",
             price: item.unitPrice,
             imageUrl: item.imageUrl ?? "",
-            available: true,
+            available: item.isAvailable,
+            isAvailable: item.isAvailable,
+            quantity: item.stock,
         },
         quantity: item.quantity,
     })),
