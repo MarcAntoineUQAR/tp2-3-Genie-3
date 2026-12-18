@@ -12,6 +12,9 @@ public class ProductUnavailableException(int productId)
 public class CartItemNotFoundException(int productId)
     : Exception($"Product '{productId}' is not in the cart.");
 
+public class NotEnoughProductException()
+    : Exception($"Quantity requested is bigger than stock");
+
 public class CartService(ICartRepository carts) : ICartService
 {
     public async Task<CartSummary> GetCartAsync(int accountId, CancellationToken ct = default)
@@ -36,13 +39,24 @@ public class CartService(ICartRepository carts) : ICartService
         else
             line.Quantite += quantity;
 
+        if (line?.Quantite > product.Quantite)
+            throw new NotEnoughProductException();
+
         return await SaveAsync(cart, ct);
     }
 
     public async Task<CartSummary> UpdateQuantityAsync(int accountId, int productId, int quantity, CancellationToken ct = default)
     {
+        var product = await carts.GetProductAsync(productId, ct)
+            ?? throw new ProductNotFoundException(productId);
+
         var cart = await carts.GetOrCreateByAccountAsync(accountId, ct);
-        FindLine(cart, productId).Quantite = quantity;
+        var line = FindLine(cart, productId);
+        line.Quantite = quantity;
+
+        if (line?.Quantite > product.Quantite)
+            throw new NotEnoughProductException();
+
         return await SaveAsync(cart, ct);
     }
 
