@@ -1,11 +1,15 @@
 import { DELIVERY_MODES } from "../types/checkout";
 import type { CartItem, SummarySectionProps } from "../types/checkout";
+import { useEffect, useState } from "react";
 
 type ProductId = CartItem["product"]["id"];
 
+const exceedsStock = ({ product, quantity }: CartItem) => quantity > product.quantity;
+
 function SummarySection({items, delivery, totals, onQuantityChange, onRemove, onComplete}: SummarySectionProps) {
-  const hasUnavailable = items.some((item) => !item.product.available);
-  const canContinue = items.length > 0 && !hasUnavailable;
+  const hasUnavailable = items.some((item) => !item.product.isAvailable);
+  const hasOverStock = items.some(exceedsStock);
+  const canContinue = items.length > 0 && !hasUnavailable && !hasOverStock;
   const mode = DELIVERY_MODES[delivery.mode];
 
   const changeQuantity = (productId: ProductId, value: string) => {
@@ -24,50 +28,70 @@ function SummarySection({items, delivery, totals, onQuantityChange, onRemove, on
         </p>
       )}
 
+      {hasOverStock && (
+        <p className="checkout-error">
+          La quantité demandée dépasse le stock disponible pour certains
+          produits. Ajustez les quantités pour pouvoir poursuivre.
+        </p>
+      )}
+
       {items.length === 0 && (
         <p className="checkout-error">Votre panier est vide.</p>
       )}
 
       <ul className="checkout-items">
-        {items.map(({ product, quantity }) => (
-          <li
-            key={product.id}
-            className={
-              "checkout-item" + (product.available ? "" : " unavailable")
-            }
-          >
-            <div className="checkout-item-info">
-              <span className="checkout-item-name">{product.name}</span>
-              <span className="checkout-item-price">
-                {product.price.toFixed(2)} $ l'unité
-              </span>
-              {!product.available && (
-                <span className="checkout-item-warning">Non disponible</span>
-              )}
-            </div>
+        {items.map((item) => {
+          const { product, quantity } = item;
+          const overStock = exceedsStock(item);
 
-            <input
-              className="checkout-input checkout-quantity"
-              type="number"
-              min="1"
-              value={quantity}
-              aria-label={`Quantité de ${product.name}`}
-              onChange={(e) => changeQuantity(product.id, e.target.value)}
-            />
-
-            <span className="checkout-item-subtotal">
-              {(product.price * quantity).toFixed(2)} $
-            </span>
-
-            <button
-              className="checkout-link-button"
-              type="button"
-              onClick={() => onRemove(product.id)}
+          return (
+            <li
+              key={product.id}
+              className={
+                "checkout-item" +
+                (product.isAvailable && !overStock ? "" : " unavailable")
+              }
             >
-              Retirer
-            </button>
-          </li>
-        ))}
+              <div className="checkout-item-info">
+                <span className="checkout-item-name">{product.name}</span>
+                <span className="checkout-item-price">
+                  {product.price.toFixed(2)} $ l'unité
+                </span>
+                {!product.isAvailable && (
+                  <span className="checkout-item-warning">Non disponible</span>
+                )}
+                {product.isAvailable && overStock && (
+                  <span className="checkout-item-warning">
+                    Stock insuffisant (max. {product.quantity})
+                  </span>
+                )}
+              </div>
+
+              <input
+                className="checkout-input checkout-quantity"
+                type="number"
+                min="1"
+                max={product.quantity}
+                value={quantity}
+                aria-label={`Quantité de ${product.name}`}
+                aria-invalid={overStock}
+                onChange={(e) => changeQuantity(product.id, e.target.value)}
+              />
+
+              <span className="checkout-item-subtotal">
+                {(product.price * quantity).toFixed(2)} $
+              </span>
+
+              <button
+                className="checkout-link-button"
+                type="button"
+                onClick={() => onRemove(product.id)}
+              >
+                Retirer
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="checkout-info">

@@ -12,26 +12,43 @@ const emptyCart: Cart = { items: [], subtotal: 0, taxes: 0, total: 0 };
 
 function useCart() {
     const [cart, setCart] = useState<Cart>(emptyCart);
-    const [error, setError] = useState("");
+    const [error, setError] = useState<string | null>(null);
 
     const run = async (action: () => Promise<Cart>) => {
         try {
             setCart(await action());
-            setError("");
+            setError(null);
         } catch {
             setError("Impossible de mettre à jour le panier.");
+            
         }
     };
 
     useEffect(() => {
+        const controller = new AbortController();
+
         cartService.getCart()
-            .then(setCart)
-            .catch(() => setError("Impossible de charger le panier."));
+            .then((data) => {
+                if (!controller.signal.aborted) {
+                    setCart(data);
+                    setError(null);
+                }
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) {
+                    setError("Impossible de charger le panier.");
+                }
+            });
+
+        return () => {
+            controller.abort();
+        };
     }, []);
 
     return {
         cart,
         error,
+        clearError: () => setError(null),
         changeQuantity: (productId: string, quantity: number) =>
             run(() => cartService.updateQuantity(productId, quantity)),
         removeProduct: (productId: string) =>
@@ -41,7 +58,7 @@ function useCart() {
 
 function ShoppingCart() {
     const navigate = useNavigate();
-    const { cart, error, changeQuantity, removeProduct } = useCart();
+    const { cart, error, clearError, changeQuantity, removeProduct } = useCart();
 
     const quantityChange = (productId: string, value: string) => {
         const parsed = Math.floor(Number(value));
@@ -52,8 +69,6 @@ function ShoppingCart() {
         <main className="product-details-page">
             <div className="cart">
                 <h1 className="cart-title">Panier</h1>
-
-                {error && <p className="catalogue-empty">{error}</p>}
 
                 <section className="cart-items">
                     {cart.items.length === 0 ? (

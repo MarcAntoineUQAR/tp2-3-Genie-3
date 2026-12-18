@@ -14,6 +14,19 @@ function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const maxStock = product?.quantity ?? 0;
+  const hasValidQuantity = isQuantityAvailable(quantity, maxStock);
+
+  function isQuantityAvailable(requestedQuantity: number, availableQuantity: number): boolean {
+    return (
+      Number.isFinite(requestedQuantity) &&
+      Number.isFinite(availableQuantity) &&
+      requestedQuantity > 0 &&
+      requestedQuantity <= availableQuantity
+    );
+  }
+
+
   useEffect(() => {
     const numericId = Number(id);
 
@@ -56,7 +69,11 @@ function ProductDetails() {
 
   const handleQuantityChange = (value: string) => {
     const parsed = Math.floor(Number(value));
-    setQuantity(Number.isNaN(parsed) || parsed < 1 ? 1 : parsed);
+    if (Number.isNaN(parsed) || parsed < 1) {
+      setQuantity(1);
+      return;
+    }
+    setQuantity(maxStock > 0 ? Math.min(parsed, maxStock) : parsed);
   };
 
   if (loading) {
@@ -85,25 +102,28 @@ function ProductDetails() {
         <div className="product-details-info">
           <h1 className="product-details-name">{name}</h1>
           <p className="product-details-description">{description}</p>
+          <p className="product-details-description">Quantité en stock: {product.quantity}</p>
           <p className="product-details-price">{price.toFixed(2)} $</p>
 
-          <label className="catalogue-label">
-            Quantité
-            <input
-              className="catalogue-input product-details-quantity"
-              type="number"
-              min="1"
-              value={quantity}
-              onChange={(e) => handleQuantityChange(e.target.value)}
-            />
-          </label>
+          <input
+            className="catalogue-input product-details-quantity"
+            type="number"
+            min="1"
+            max={maxStock > 0 ? maxStock : undefined}
+            value={quantity}
+            onChange={(e) => handleQuantityChange(e.target.value)}
+          />
 
           <button
             className="add-to-cart-button"
             type="button"
-            onClick={() => FetchAddProductToCart(product.id, quantity)}
+            disabled={!hasValidQuantity}
+            onClick={() => {
+              if (!hasValidQuantity) return;
+              FetchAddProductToCart(product.id, quantity);
+            }}
           >
-            Ajouter au panier
+            {maxStock <= 0 ? "Rupture de stock" : "Ajouter au panier"}
           </button>
         </div>
       </section>
